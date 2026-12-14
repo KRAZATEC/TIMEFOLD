@@ -16,7 +16,9 @@ if($Task -in 'Probe','PlayMode','EditMode'){
     if($Task -eq 'Android'){$argList+=@('-buildTarget','Android')}
     if($Task -eq 'Windows'){$argList+=@('-buildTarget','Win64')}
 }
-$proc=Start-Process -FilePath $exe -ArgumentList $argList -WindowStyle Hidden -PassThru -Wait
+$proc=Start-Process -FilePath $exe -ArgumentList $argList -WindowStyle Hidden -PassThru
+$proc.WaitForExit()
 Get-Content $log |Select-String 'TF_|error CS|Build completed|Build result|Exception:|Tests completed|Aborting batchmode|shader error' | Select-Object -Last 20
 if($proc.ExitCode -ne 0){throw "$Task exited $($proc.ExitCode). See $log"}
+
 

@@ -21,7 +21,7 @@ public static partial class StationBuilder {
         ColorUtility.TryParseHtmlString("#"+hex,out Color c);
         mat.color=c; mat.enableInstancing=true;
         mat.SetFloat("_Smoothness",shine); mat.SetFloat("_Metallic",metal);
-        if(emission>0){mat.EnableKeyword("_EMISSION");mat.SetColor("_EmissionColor",c*emission);}
+        if(emission>0){mat.EnableKeyword("_EMISSION");mat.SetColor("_EmissionColor",c.linear*emission);}
         EditorUtility.SetDirty(mat);
         finishes[name]=mat;return mat;
     }
@@ -50,9 +50,10 @@ public static partial class StationBuilder {
         Make("Copper","C47C48",.65f);Make("Rust","8B5539",.38f);
         Make("Orange","F45A24",.1f,.34f);Make("Visor","103449",.68f,.92f);
         Make("Moss","48704D",0,.16f);Make("Fern","88AC53",0,.22f);
-        Make("Ice","56F8F1",.1f,.43f,2.7f);Make("Sun","FFB548",.1f,.45f,2.5f);
+        Make("Ice","15E6D4",.1f,.43f,2.7f);Make("Sun","FF931C",.1f,.45f,2.5f);
         Make("Snow","D3FCFF",0,.5f,2);Make("Sea","398998",.32f,.88f);
         Make("Root","785034",.03f,.16f);Make("Sky","A5E1E4",0,.25f,.55f);
+        MotionLibrary.Create();
         MakeActors();
     }
     static Transform Node(Transform p,string name,float x=0,float y=0,float z=0){
@@ -135,3 +136,5 @@ public static partial class StationBuilder {
         UnityEngine.Object.DestroyImmediate(root.gameObject);
     }
 }
+
+

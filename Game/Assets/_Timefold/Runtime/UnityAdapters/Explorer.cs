@@ -4,6 +4,51 @@ public sealed class Explorer:MonoBehaviour {
     public Transform body,head;
     public Transform[] arms=new Transform[2],elbows=new Transform[2],thighs=new Transform[2],knees=new Transform[2];
     CharacterController cc;
+    Animator rig;
+    float actual,cooldown,contactTime;
+    Transform contact;
+    static readonly int Pace=Animator.StringToHash("Pace");
+    void Awake(){
+        var controller=Resources.Load<RuntimeAnimatorController>("Mira");
+        if(controller){
+            rig=gameObject.AddComponent<Animator>();
+            rig.runtimeAnimatorController=controller;
+            rig.applyRootMotion=false;
+        }
+    }
+    public void Act(string motion,Transform handle=null){
+        if(rig)rig.CrossFadeInFixedTime(motion,.085f);
+        cooldown=.77f;contact=handle;contactTime=0;
+    }
+    void LateUpdate(){
+        if(!rig || rig.speed==0)return;
+        for(int i=0;i<2;i++){
+            var hip=thighs[i];
+            if(Physics.Raycast(hip.position+Vector3.up*.1f,Vector3.down,out var hit,1.22f,StationRoom.Solid,QueryTriggerInteraction.Ignore)){
+                float bend=Mathf.Clamp(hit.point.y-transform.position.y,0,.14f)*170;
+                hip.localRotation*=Quaternion.Euler(-bend*.5f,0,0);
+                knees[i].localRotation*=Quaternion.Euler(bend,0,0);
+            }
+        }
+        if(contact){
+            contactTime+=Time.deltaTime;
+            float w=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((contactTime-.1f)/.26f,(.74f-contactTime)/.2f)));
+            for(int i=0;i<2;i++){
+                Transform arm=arms[i],elbow=elbows[i];
+                Vector3 target=contact.TransformPoint(new Vector3((i*2-1)*.151f,.053f,-.04f));
+                Vector3 v=target-arm.position;
+                if(v.sqrMagnitude<.0001f)continue;
+                float d=Mathf.Clamp(v.magnitude,.09f,.567f);
+                float along=(.27f*.27f-.30f*.30f+d*d)/(2*d);
+                var bend=Vector3.ProjectOnPlane(-transform.up+transform.right*(i*2-1)*.45f,v).normalized;
+                var joint=arm.position+v.normalized*along+bend*Mathf.Sqrt(Mathf.Max(0,.27f*.27f-along*along));
+                arm.rotation=Quaternion.Slerp(arm.rotation,Quaternion.FromToRotation(-arm.up,joint-arm.position)*arm.rotation,w);
+                elbow.rotation=Quaternion.Slerp(elbow.rotation,Quaternion.FromToRotation(-elbow.up,target-elbow.position)*elbow.rotation,w);
+            }
+        }
+    }
+    public void Freeze(bool paused){if(rig)rig.speed=paused?0:1;}
+
     Vector3 velocity;
     public float yaw,pitch=16;
     float phase,vertical,reach,pace;
@@ -17,10 +62,16 @@ public sealed class Explorer:MonoBehaviour {
     public void Aim(Transform t,float dt){
         Vector3 delta=t.position-transform.position;delta.y=0;
         if(delta.sqrMagnitude>.001f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(delta),dt*690);
+        float approach=Mathf.Min(.065f,Mathf.Max(0,delta.magnitude-.99f));
+        cc.Move(delta.normalized*Mathf.Min(approach,dt*1.45f));
         velocity=Vector3.zero;
     }
     public void Move(Vector2 input,bool run,float dt){
         Vector3 goal=Quaternion.Euler(0,yaw,0)*new Vector3(input.x,0,input.y)*(run?4:2);
+        if(rig && cooldown<=0 && velocity.magnitude<.1f && goal.sqrMagnitude>.15f){
+            float turn=Vector3.SignedAngle(transform.forward,goal,Vector3.up);
+            if(Mathf.Abs(turn)>65){Act(turn>0?"TurnRight":"TurnLeft");cooldown=.33f;}
+        }
         velocity=Vector3.MoveTowards(velocity,goal,dt*(goal.sqrMagnitude>0?10:14));
         vertical=cc.isGrounded?-1.2f:Mathf.Max(-14,vertical-21*dt);
         if(velocity.sqrMagnitude>.015f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(velocity),dt*590);
@@ -31,6 +82,16 @@ public sealed class Explorer:MonoBehaviour {
         pace=Mathf.MoveTowards(pace,Mathf.Clamp01(speed*.54f),dt*7);
         float old=phase;phase+=dt*Mathf.Lerp(8,11,Mathf.InverseLerp(2,4,speed))*pace;
         Footstep=pace>.4f && Mathf.FloorToInt(old/Mathf.PI)!=Mathf.FloorToInt(phase/Mathf.PI);
+        if(rig){
+            cooldown-=dt;
+            rig.SetFloat(Pace,speed,.08f,dt);
+            if(!use && !shift && cooldown<=0){
+                if(actual<.09f && speed>.09f){Act("Launch");cooldown=.24f;}
+                else if(actual>.09f && speed<.09f){Act("BrakeStep");cooldown=.2f;}
+            }
+            actual=speed;
+            return;
+        }
         reach=Mathf.MoveTowards(reach,use||shift?1:0,dt*4.5f);
         body.localPosition=new Vector3(.024f*pace*Mathf.Sin(phase),.92f+.009f*Mathf.Sin(Time.time*2)-.049f*pace*Mathf.Pow(Mathf.Sin(phase),2)-.08f*reach,0);
         body.localRotation=Quaternion.Euler(5*pace+12*reach,6*pace*Mathf.Sin(phase),-3*pace*Mathf.Sin(phase));

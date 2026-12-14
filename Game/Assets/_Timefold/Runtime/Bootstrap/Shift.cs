@@ -22,7 +22,7 @@ public sealed partial class Session {
         Step=Stage.Preflight;
         bool good=Supported(pos,target.era);
         if(good){
-            Step=Stage.Transitioning;sound.Cue(3);
+            Step=Stage.Transitioning;mira.Act("Fold");sound.Cue(3);
             yield return Fade(true);
             Step=Stage.ApplyCandidate;
             if(!interrupted){
@@ -53,8 +53,10 @@ public sealed partial class Session {
         ui.Mask(cover?1:0,!options.reduced);
     }
     void OnShift(Snapshot state){
-        beat=1;
+        air.Burst(mira.transform.position+Vector3.up*.08f,false);beat=1;
         if(!options.mutedSpeech)ui.Say(state.Complete?"The path held. Let's go.":state.era==Era.Earlier?"We're twenty years back. Everything still works.":"We're back in the ruins.");
     }
 }
 }
+
+

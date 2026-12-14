@@ -1,46 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:55Z" duration="0.3682279">
-  <test-suite type="TestSuite" id="1000" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:55Z" duration="0.368228" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.1305627">
+  <test-suite type="TestSuite" id="1000" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.130563" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <failure>
-      <message><![CDATA[One or more child tests had errors]]></message>
-    </failure>
-    <test-suite type="Assembly" id="1007" name="Timefold.EditMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.EditMode.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:55Z" duration="0.343991" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1007" name="Timefold.EditMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.EditMode.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.118966" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="16320" />
+        <property name="_PID" value="14184" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <failure>
-        <message><![CDATA[One or more child tests had errors]]></message>
-      </failure>
-      <test-suite type="TestFixture" id="1001" name="Rules" fullname="Rules" classname="Rules" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:55Z" duration="0.339234" total="5" passed="4" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestFixture" id="1001" name="Rules" fullname="Rules" classname="Rules" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.116778" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <failure>
-          <message><![CDATA[One or more child tests had errors]]></message>
-        </failure>
-        <test-case id="1002" name="ClosedDoorAndStaleInputs" fullname="Rules.ClosedDoorAndStaleInputs" methodname="ClosedDoorAndStaleInputs" classname="Rules" runstate="Runnable" seed="1931224507" result="Passed" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:54Z" duration="0.046178" asserts="0">
+        <test-case id="1002" name="ClosedDoorAndStaleInputs" fullname="Rules.ClosedDoorAndStaleInputs" methodname="ClosedDoorAndStaleInputs" classname="Rules" runstate="Runnable" seed="1184763682" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.027630" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1005" name="InvalidFacts" fullname="Rules.InvalidFacts" methodname="InvalidFacts" classname="Rules" runstate="Runnable" seed="2046845255" result="Passed" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:54Z" duration="0.000834" asserts="0">
+        <test-case id="1005" name="InvalidFacts" fullname="Rules.InvalidFacts" methodname="InvalidFacts" classname="Rules" runstate="Runnable" seed="851828401" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.000464" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1003" name="ReservationCancellation" fullname="Rules.ReservationCancellation" methodname="ReservationCancellation" classname="Rules" runstate="Runnable" seed="1664499827" result="Passed" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:54Z" duration="0.000790" asserts="0">
+        <test-case id="1003" name="ReservationCancellation" fullname="Rules.ReservationCancellation" methodname="ReservationCancellation" classname="Rules" runstate="Runnable" seed="1089378093" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.002846" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1006" name="SaveIntegrity" fullname="Rules.SaveIntegrity" methodname="SaveIntegrity" classname="Rules" runstate="Runnable" seed="456764492" result="Passed" start-time="2026-12-14 17:42:54Z" end-time="2026-12-14 17:42:55Z" duration="0.248928" asserts="0">
+        <test-case id="1006" name="SaveIntegrity" fullname="Rules.SaveIntegrity" methodname="SaveIntegrity" classname="Rules" runstate="Runnable" seed="105080673" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.049110" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
@@ -48,19 +39,11 @@
           <output><![CDATA[IOException
 ]]></output>
         </test-case>
-        <test-case id="1004" name="WrongChoicesAndEnding" fullname="Rules.WrongChoicesAndEnding" methodname="WrongChoicesAndEnding" classname="Rules" runstate="Runnable" seed="1097095704" result="Failed" start-time="2026-12-14 17:42:55Z" end-time="2026-12-14 17:42:55Z" duration="0.009546" asserts="0">
+        <test-case id="1004" name="WrongChoicesAndEnding" fullname="Rules.WrongChoicesAndEnding" methodname="WrongChoicesAndEnding" classname="Rules" runstate="Runnable" seed="284654228" result="Passed" start-time="2026-12-14 17:51:09Z" end-time="2026-12-14 17:51:09Z" duration="0.000918" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
-          <failure>
-            <message><![CDATA[  Expected: 11
-  But was:  1
-]]></message>
-            <stack-trace><![CDATA[at Rules.Do (Timefold.Command c) [0x00023] in C:\Users\light\Downloads\TIMELESS\Game\Assets\_Timefold\Tests\EditMode\Rules.cs:7
-at Rules.WrongChoicesAndEnding () [0x00087] in C:\Users\light\Downloads\TIMELESS\Game\Assets\_Timefold\Tests\EditMode\Rules.cs:26
-]]></stack-trace>
-          </failure>
           <output><![CDATA[Saving results to: C:/Users/light/AppData/LocalLow/Aster Works/TIMEFOLD\TestResults.xml
 ]]></output>
         </test-case>

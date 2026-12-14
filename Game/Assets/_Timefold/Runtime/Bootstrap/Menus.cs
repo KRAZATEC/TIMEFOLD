@@ -22,7 +22,7 @@ public sealed partial class Session {
     static readonly string[] EarlyGoals={"Engage the manual latch.","Park the carrier and set its brake.","Restore water to the trellis.","Read the calibration panel."};
     static readonly string[] LateGoals={"Find a way past the shutter.","Recover the missing service span.","Find a crossing to the core.","Recover the core instructions."};
     void Enter(ScreenMode mode){
-        Mode=mode;input.Gameplay(mode==ScreenMode.Play||mode==ScreenMode.Ending);
+        Mode=mode;mira.Freeze(mode!=ScreenMode.Play && mode!=ScreenMode.Ending);input.Gameplay(mode==ScreenMode.Play||mode==ScreenMode.Ending);
         Cursor.visible=true;
     }
     void Title(){
@@ -73,7 +73,7 @@ public sealed partial class Session {
     }
     void Settings(){
         Enter(ScreenMode.Dialog);ui.Panel("Settings");
-        void Choice(string text,Action change){ui.Item(text,()=>{change();options.Save();options.Apply();ui.Large=options.large;Settings();},true);}
+        void Choice(string text,Action change){ui.Item(text,()=>{change();options.Save();options.Apply();air.Limit(options.quality);ui.Large=options.large;Settings();},true);}
         string On(bool b)=>b?"On":"Off";
         Choice("Quality     /     "+new[]{"Mobile Low","Mobile Balanced","Desktop High"}[options.quality],()=>options.quality=(options.quality+1)%3);
         Choice("Look speed     /     "+options.sensitivity.ToString("0.0"),()=>options.sensitivity=options.sensitivity>=2?.5f:options.sensitivity+.5f);
@@ -115,10 +115,12 @@ public sealed partial class Session {
         if(lost)ui.Notice(disk.Error);
         lastRev=-1;Refresh();
     }
-    void Hint(){
+    void Hint(){mira.Act("Listen");
         if(S.Complete){ui.Say(S.era==Era.Earlier?"Return to the rings and shift back.":"Follow the lit path through the gate.");return;}
         if(S.hint!=HintId.Action){store.Execute(Command.Hint,S.revision);Save();}
         ui.Say(Hints[(int)S.room,(int)S.hint-1],7);
     }
 }
 }
+
+

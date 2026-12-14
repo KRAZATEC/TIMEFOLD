@@ -1,0 +1,38 @@
+TF_ROUTE 00-Title Title ArchiveLobby Later rev 0
+TF_ROUTE 01-Archive Play ArchiveLobby Later rev 0
+TF_KEY Q (0.00, 0.02, -2.45) 
+TF_ROUTE 02-Earlier Play ArchiveLobby Earlier rev 1
+TF_KEY E (-1.48, 0.02, -1.12) Lever
+TF_ROUTE 03-Shutter Play ArchiveLobby Earlier rev 2
+TF_KEY Q (0.04, 0.02, -2.20) 
+TF_ROUTE 04-Gallery Play MaintenanceGallery Later rev 4
+TF_KEY Q (0.00, 0.02, -2.29) 
+TF_KEY E (-1.52, 0.02, -1.23) SelectDock
+TF_KEY E (1.38, 0.02, -0.99) Brake
+TF_KEY Q (-0.04, 0.02, -2.22) 
+TF_ROUTE 05-Carrier Play MaintenanceGallery Later rev 8
+TF_KEY Q (0.00, 0.02, -2.29) 
+TF_ROUTE 06-Trellis Play BotanicalLab Earlier rev 10
+TF_KEY E (-1.52, 0.02, -1.26) Divert
+TF_KEY E (1.39, 0.02, -0.99) Flow
+TF_KEY Q (-0.06, 0.02, -2.21) 
+TF_ROUTE 07-Roots Play BotanicalLab Later rev 13
+TF_KEY Q (0.00, 0.02, -2.29) 
+TF_KEY E (-1.52, 0.02, -1.19) Inspect
+TF_KEY Q (0.04, 0.02, -2.19) 
+TF_ROUTE 08-Core Play ChronalCore Later rev 17
+TF_KEY J (0.04, 0.02, -2.19) 
+TF_ROUTE 09-Journal Log ChronalCore Later rev 17
+TF_KEY Escape (0.04, 0.02, -2.19) 
+TF_KEY E (-3.52, 0.02, -0.31) Power
+TF_KEY E (-3.52, 0.02, -0.12) Power
+TF_KEY E (-1.24, 0.02, -0.12) Coolant
+TF_KEY E (-1.24, 0.02, -0.12) Coolant
+TF_KEY E (-1.24, 0.02, -0.12) Coolant
+TF_KEY E (1.07, 0.02, -0.12) Phase
+TF_KEY E (3.40, 0.02, -0.12) Stabilize
+TF_ROUTE 10-Stable Play ChronalCore Later rev 24
+TF_ROUTE 11-Coast Ending ChronalCore Later rev 24
+TF_KEY E (0.08, 0.02, 9.48) 
+TF_ROUTE 12-End Credits ChronalCore Later rev 24
+TF_ROUTE PASS frames=6074 median=16.6675 p95=16.8103 device=Intel(R) UHD Graphics

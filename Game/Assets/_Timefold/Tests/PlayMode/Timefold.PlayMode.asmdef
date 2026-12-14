@@ -3,7 +3,7 @@
   "references": [
     "Timefold.Domain",
     "Timefold.Application",
-    "UnityAdapters",
+    "Timefold.UnityAdapters",
     "Timefold.Presentation",
     "Timefold.Bootstrap",
     "Timefold.Infrastructure",
@@ -14,3 +14,4 @@
     "TestAssemblies"
   ]
 }
+

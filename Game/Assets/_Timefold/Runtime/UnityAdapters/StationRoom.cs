@@ -56,7 +56,14 @@ public class StationRoom:MonoBehaviour {
         RenderSettings.fogColor=warm?new Color(.95f,.77f,.58f):new Color(.41f,.67f,.79f);
         var light=key.GetComponent<Light>();
         light.color=warm?new Color(1,.81f,.61f):new Color(.7f,.87f,1);
-        light.intensity=warm?2.15f:1.7f;
+        light.intensity=warm?2.06f:1.69f;
+        light.shadowStrength=.63f;
+        var fill=new UnityEngine.Rendering.SphericalHarmonicsL2();
+        fill.AddAmbientLight(warm?new Color(.48f,.48f,.51f):new Color(.36f,.44f,.56f));
+        RenderSettings.ambientProbe=fill;
+        Active.lamp.transform.localPosition=new Vector3(1.3f,3.65f,-3.74f);
+        Active.lamp.range=9;Active.lamp.intensity=5;
+        Active.lamp.color=warm?new Color(1,.86f,.7f):new Color(.67f,.88f,1);
         key.rotation=Quaternion.Euler(warm?43:54,warm?128:-130,0);
         Physics.SyncTransforms();
     }
@@ -104,3 +111,4 @@ public class StationRoom:MonoBehaviour {
     }
 }
 }
+

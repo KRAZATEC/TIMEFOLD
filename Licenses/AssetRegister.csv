@@ -6,3 +6,4 @@ ORI,Game/Assets/_Timefold/Editor/Forms.cs,Original project code,metres,body,nonb
 Runtime music and cues,Game/Assets/_Timefold/Runtime/Presentation/Soundscape.cs,Original synthesized audio,n/a,n/a,n/a,n/a,24 kHz mono,n/a,Both,Provisional
 Liberation Sans,Game/Assets/TextMesh Pro/Fonts,Unity bundled TMP Essentials SIL Open Font License 1.1,n/a,n/a,n/a,n/a,SDF atlas,n/a,Both,See adjacent OFL text
 URP template and TMP resources,Game/Packages and Game/Assets/TextMesh Pro,Unity distribution subject to bundled terms,n/a,n/a,n/a,n/a,Template assets,n/a,Both,See package licenses
+Mira animation,Game/Assets/_Timefold/Editor/MotionLibrary.cs,Original project curves,metres,Spine,controller owns motion,n/a,n/a,21 clips and blend tree,Both,Provisional

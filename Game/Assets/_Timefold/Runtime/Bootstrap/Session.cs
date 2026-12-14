@@ -10,6 +10,7 @@ public sealed partial class Session:MonoBehaviour {
     public Camera view;
     readonly RoomLoader loader=new RoomLoader();
     readonly InteractionCoordinator pending=new InteractionCoordinator();
+    Airborne air;
     GameStateStore store=new GameStateStore(default);
     Checkpoints disk;Options options;Controls input;Overlay ui;Soundscape sound;
     public StationRoom Room {get;private set;}
@@ -48,8 +49,10 @@ public sealed partial class Session:MonoBehaviour {
         foreach(var root in scene.GetRootGameObjects())if(root.TryGetComponent(out StationRoom rr)){Room=rr;break;}
         Room.Apply(playing?S:new Snapshot{room=RoomId.ChronalCore},true);
         Focus=lastControl=null;lastRev=-1;near=-1;beat=0;
+        air=Room.gameObject.AddComponent<Airborne>();
+        air.Bind(Room,Room.Active.controls[0].focus,options.quality);
         if(!playing){
-            view.transform.SetPositionAndRotation(new Vector3(-3.6f,2.44f,-3.55f),Quaternion.Euler(-6,3,0));
+            view.transform.SetPositionAndRotation(new Vector3(-3.25f,3.44f,-3.21f),Quaternion.Euler(-6,2,0));
             Title();yield break;
         }
         mira.gameObject.SetActive(true);ori.gameObject.SetActive(true);
@@ -78,8 +81,8 @@ public sealed partial class Session:MonoBehaviour {
         float dt=Mathf.Min(.05f,Time.deltaTime);
         sound.Mix(options.master,options.score,options.ambient,options.effects,S.era==Era.Earlier,S.room==RoomId.BotanicalLab);
         if(Mode!=ScreenMode.Play){
-            if(Mode==ScreenMode.Ending){Room.Animate(dt,options.reduced);if(input.Use||input.Pause)Finish();return;}
-            if(!inRun)Room.Animate(dt,options.reduced);
+            if(Mode==ScreenMode.Ending){Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);if(input.Use||input.Pause)Finish();return;}
+            if(!inRun)Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);
             if(input.Pause){if(Mode==ScreenMode.Log||Mode==ScreenMode.Pause)Resume();else if(Mode==ScreenMode.Dialog)Back();else if(Mode==ScreenMode.Credits){if(inRun)Finish();else Title();}}
             return;
         }
@@ -87,7 +90,7 @@ public sealed partial class Session:MonoBehaviour {
         if(input.Pause){Pause();return;}
         if(input.Journal){pending.Cancel();Journal();return;}
         input.ReadTouch(options.left);
-        Room.Animate(dt,options.reduced);
+        Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);
         if(!pending.Busy){
             mira.Move(input.Motion,input.Run,dt);
             if(mira.transform.position.y<-.24f){mira.Place(Entry);ui.Say("Back on solid ground. Stay on the marked crossing.");}
@@ -103,7 +106,7 @@ public sealed partial class Session:MonoBehaviour {
             }else if(input.Use && Time.time-lastUse>.21f){
                 if(Focus==null)ui.Say("Move closer to the round controls.");
                 else if(Room.moving>0)ui.Say("The mechanism is still moving.",1.3f);
-                else if(pending.Reserve(new ObjectId(S.room,Focus.command),S)){lastUse=Time.time;clock=0;}
+                else if(pending.Reserve(new ObjectId(S.room,Focus.command),S)){lastUse=Time.time;clock=0;mira.Act(Focus.command.ToString(),Focus.handle);}
             }
             if(mira.transform.position.z>9.48f && Mathf.Abs(mira.transform.position.x)<2.3f){
                 if(S.CoreStabilized){
@@ -157,12 +160,12 @@ public sealed partial class Session:MonoBehaviour {
         string error=pending.Commit(store);
         if(error!=null){ui.Say(error);sound.Cue(7);return;}
         Room.Apply(S,false);Save();
-        sound.Cue(2);
+        air.Burst(Focus.handle.position,true);sound.Cue(2);
 #if UNITY_ANDROID || UNITY_IOS
         if(options.haptic)Handheld.Vibrate();
 #endif
         if(S.Complete){
-            beat=1;ui.Say(Payoffs[(int)S.room]);sound.Cue(6);sound.Cue(5);
+            mira.Act(S.CoreStabilized?"Relief":"Discovery");beat=1;ui.Say(Payoffs[(int)S.room]);sound.Cue(6);sound.Cue(5);
         }else if(Focus.command==Command.Inspect)ui.Say(Inspect[3],7);
         else if(S.room==RoomId.MaintenanceGallery && S.BrakeLocked)ui.Say("That brake holds, but the span still misses the gate.");
         else if(S.room==RoomId.BotanicalLab && S.FlowEnabled)ui.Say("Water is flowing away from the trellis.");
@@ -209,4 +212,6 @@ public sealed partial class Session:MonoBehaviour {
     }
 }
 }
+
+
 

@@ -90,12 +90,15 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
         Tint(Rect(strip,"Era",0,0,4,93),ice);
         title=Txt(strip,"",20,-9,482,31,big?23:18,ice,true);
         task=Txt(strip,"",20,-38,485,47,big?28:22,white);
-        var msg=Rect(page,"ORI",0,-127,648,76,.5f,1);Tint(msg,ink);
+        var msg=Rect(page,"ORI",0,-133,648,76,.5f,1);Tint(msg,ink);
         caption=Txt(msg,"",18,-6,612,62,big?26:22,white);msg.gameObject.SetActive(false);
         var label=Rect(page,"Interaction",0,51,516,62,.5f,0);Tint(label,ink);
         prompt=Type(Rect(label,"Action",8,-2,500,58),"",big?27:22,white,TextAlignmentOptions.Center,true);
         status=Type(Rect(page,"Status",0,12,700,33,.5f,0),"",17,gold,TextAlignmentOptions.Center,true);
-        if(!touch)Type(Rect(page,"Shortcuts",-26,-28,575,41,1,1),"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE",18,white,TextAlignmentOptions.Right,true);
+        if(!touch){
+            var hints=Rect(page,"Shortcuts",-27,-24,481,50,1,1);Tint(hints,ink);
+            Type(Rect(hints,"Keys",14,-2,452,46),"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE",18,white,TextAlignmentOptions.Center,true);
+        }
         else{
             for(int i=0;i<3;i++){
                 int j=i;ButtonAt(Rect(page,"Tool",-24-136*i,-26,122,75,1,1),new[]{"Pause","Log","Hint"}[i],()=>action(j),true);

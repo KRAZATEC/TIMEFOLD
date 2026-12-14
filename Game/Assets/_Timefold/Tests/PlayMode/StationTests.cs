@@ -38,8 +38,8 @@ public class StationTests {
         var controller=(GameStateStore)typeof(Session).GetField("store",Hidden).GetValue(s);
         int count=0;controller.EraChanged+=_=>count++;
         var routine=s.StartCoroutine(Fold());
-        yield return WaitFor(()=>s.Step==Stage.Verify || s.Step==Stage.Resume);
-        Assert.AreEqual(Stage.Verify,s.Step);
+        yield return WaitFor(()=>s.Step==Timefold.Stage.Verify || s.Step==Timefold.Stage.Resume);
+        Assert.AreEqual(Timefold.Stage.Verify,s.Step);
         Assert.AreEqual(Era.Later,s.S.era);
         typeof(Session).GetField("interrupted",Hidden).SetValue(s,true);
         yield return routine;
@@ -53,3 +53,4 @@ public class StationTests {
     }
 }
 #endif
+

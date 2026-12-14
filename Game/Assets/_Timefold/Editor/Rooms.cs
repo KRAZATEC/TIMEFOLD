@@ -198,7 +198,7 @@ public static partial class StationBuilder {
         }
         var rings=new List<Transform>();
         if(r==3){
-            var core=Node(root,"Chronal bearing",0,3.85f,4.9f);
+            var core=Node(root,"Chronal bearing",0,4.31f,4.9f);
             Part(core,"Lens","Snow",0,0,0,1.43f,1.43f,1.43f);
             for(int i=0;i<4;i++){
                 var tr=Node(core,"Gimbal "+i);rings.Add(tr);
@@ -216,7 +216,7 @@ public static partial class StationBuilder {
             new[]{Command.SelectDock,Command.Brake}:new[]{Command.Divert,Command.Flow};
         w.controls=new Control[cmds.Length];
         for(int i=0;i<cmds.Length;i++){
-            float x=cmds.Length==1?-1.47f:cmds.Length==2?i*2.94f-1.47f:(i-1.5f)*1.56f;
+            float x=cmds.Length==1?-1.47f:cmds.Length==2?i*2.94f-1.47f:(i-1.5f)*2.32f;
             float z=cmds.Length==4?.87f:0;
             var t=Node(root,cmds[i].ToString(),x,0,z);
             Block(t,0,.67f,0,1.05f,1.34f,.58f);
@@ -232,6 +232,11 @@ public static partial class StationBuilder {
             Loop(ctrl.handle,i%2==0?"Sun":"Ice",0,0,0,.47f,false,"Gasket");
             Box(ctrl.handle,"Ink",0,0,0,.094f,.48f,.12f);
             Box(ctrl.handle,"Orange",0,.158f,-.06f,.23f,.079f,.16f);
+        }
+        if(r==3 && !early){
+            float opening=w.controls[2].pivot.localPosition.x-w.controls[1].pivot.localPosition.x-1.16f;
+            if(opening<1.1f)throw new System.Exception("Core aisle below 1.1 m");
+            Debug.Log("TF_CORE_CLEARANCE "+opening);
         }
         return w;
     }
