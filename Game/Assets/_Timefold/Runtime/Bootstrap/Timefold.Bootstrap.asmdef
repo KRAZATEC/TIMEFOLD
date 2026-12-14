@@ -1,0 +1,10 @@
+{
+  "name": "Timefold.Bootstrap",
+  "references": [
+    "Timefold.Domain",
+    "Timefold.Application",
+    "Timefold.UnityAdapters", "Unity.TextMeshPro", "UnityEngine.UI",
+    "Timefold.Presentation",
+    "Timefold.Infrastructure"
+  ]
+}

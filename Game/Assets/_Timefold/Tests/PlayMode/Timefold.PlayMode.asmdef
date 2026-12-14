@@ -1,1 +1,16 @@
-{"name":"Timefold.PlayMode","optionalUnityReferences":["TestAssemblies"]}
+{
+  "name": "Timefold.PlayMode",
+  "references": [
+    "Timefold.Domain",
+    "Timefold.Application",
+    "UnityAdapters",
+    "Timefold.Presentation",
+    "Timefold.Bootstrap",
+    "Timefold.Infrastructure",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

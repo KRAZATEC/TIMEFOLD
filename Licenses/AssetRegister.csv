@@ -1,0 +1,8 @@
+Group,Source,Origin,Scale,Pivot,Collision,LOD,Surface,Rig,Era,Status
+Station forms,SourceAssets/Environment/Aster.py and Aster.blend,Original generated for TIMEFOLD,metres,centred forms,boxes,separate LODs pending,procedural URP materials,rigid,Both,Imported
+Station modules and mechanisms,Game/Assets/_Timefold/Editor/Rooms.cs,Original project code,metres,assembly origins,controlled boxes,pending,URP Lit,scripted pivots,Both,Provisional
+Mira and device,Game/Assets/_Timefold/Editor/Forms.cs,Original project code,metres,feet,character controller,pending,enamel and visor,procedural articulated pivots,Both,Provisional
+ORI,Game/Assets/_Timefold/Editor/Forms.cs,Original project code,metres,body,nonblocking,pending,enamel and emissive,hover,Both,Provisional
+Runtime music and cues,Game/Assets/_Timefold/Runtime/Presentation/Soundscape.cs,Original synthesized audio,n/a,n/a,n/a,n/a,24 kHz mono,n/a,Both,Provisional
+Liberation Sans,Game/Assets/TextMesh Pro/Fonts,Unity bundled TMP Essentials SIL Open Font License 1.1,n/a,n/a,n/a,n/a,SDF atlas,n/a,Both,See adjacent OFL text
+URP template and TMP resources,Game/Packages and Game/Assets/TextMesh Pro,Unity distribution subject to bundled terms,n/a,n/a,n/a,n/a,Template assets,n/a,Both,See package licenses

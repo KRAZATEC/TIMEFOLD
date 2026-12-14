@@ -1,0 +1,14 @@
+{
+  "name": "Timefold.EditMode",
+  "references": [
+    "Timefold.Domain",
+    "Timefold.Application",
+    "Timefold.Infrastructure"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

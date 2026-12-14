@@ -1,0 +1,7 @@
+{
+  "name": "Timefold.Application",
+  "references": [
+    "Timefold.Domain"
+  ],
+  "noEngineReferences": true
+}

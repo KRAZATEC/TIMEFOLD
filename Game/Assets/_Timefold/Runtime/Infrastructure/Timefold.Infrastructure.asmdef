@@ -1,0 +1,7 @@
+{
+  "name": "Timefold.Infrastructure",
+  "references": [
+    "Timefold.Domain",
+    "Timefold.Application"
+  ]
+}

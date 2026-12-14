@@ -1,4 +1,4 @@
-param([ValidateSet('Audit','Probe','Bake','Windows','Android','PlayMode','EditMode','Import')][string]$Task='Windows')
+param([ValidateSet('Audit','Probe','Bake','Windows','Android','Traverse','PlayMode','EditMode','Import')][string]$Task='Windows')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $exe='C:\Program Files\Unity\Hub\Editor\6000.2.6f1\Editor\Unity.exe'
@@ -19,3 +19,4 @@ if($Task -in 'Probe','PlayMode','EditMode'){
 $proc=Start-Process -FilePath $exe -ArgumentList $argList -WindowStyle Hidden -PassThru -Wait
 Get-Content $log |Select-String 'TF_|error CS|Build completed|Build result|Exception:|Tests completed|Aborting batchmode|shader error' | Select-Object -Last 20
 if($proc.ExitCode -ne 0){throw "$Task exited $($proc.ExitCode). See $log"}
+

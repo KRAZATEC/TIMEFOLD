@@ -1,0 +1,10 @@
+{
+  "name": "Timefold.Presentation",
+  "references": [
+    "Timefold.Domain",
+    "Timefold.Application",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ]
+}

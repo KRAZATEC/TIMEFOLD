@@ -1,0 +1,14 @@
+# Runtime architecture
+Boot asynchronously replaces itself with Persistent. Exactly one Session owns the player, camera, input, audio and interface. RoomLoader unloads the outgoing additive scene before activating the next. Frontend is a core diorama. The operating and reclaimed forms are local children of each room. Opening a room scene alone is for editing. Use Boot to play.
+
+Timefold.Domain has no engine references. GameStateStore exposes value copies. A command must carry the current revision. PuzzleResolver derives the next snapshot, including a higher revision, before publication. A reset reconstructs prior durable facts. The journal reads those facts directly, with no separately mutable inventory. Timefold.Application reserves one command at a time. Session coordinates from Bootstrap. Physics and presentation have no path to award progress on their own.
+
+Each target support root on layer 8 or 9 can be switched on for queries while its shell is hidden. Layer 10 is reserved for hazard triggers. Common interactive obstacles use Default, the explorer uses Ignore Raycast. Transition code in Shift.cs holds public state unchanged while a target is validated, applied and verified. No search for a different arrival point is permitted. Both stages test the capsule, sweep, ground and hazards. A cancellation discards the private target. Only GameStateStore.FinalizeShift emits EraChanged. Puzzles cannot shift while mechanisms are settling.
+
+The save envelope in Checkpoints.cs uses schema 1 and content 1. An SHA-256 digest detects accidental changes. A staged write is flushed, decoded, then replaced with a backup. The reader refuses unknown future formats. Replay uses its own pre-final file. No prior shipped schema exists yet. Settings are separate in PlayerPrefs. There are no runtime service keys or online features.
+
+## Extending content
+Add a stable enum value, Snapshot validation, state derivation and test cases before adding a room. Keep the existing serialized numeric values unchanged. Update progression and identifiers in Session, the scene list in StationBuilder and both era layouts in Rooms.cs. Add controls, inspect text, three ordered hints and a safe paired anchor. Run Bake, then EditMode and PlayMode and verify the native route. Scene regeneration overwrites generated content. Keep manual changes in the source builders or separate prefabs and commit first.
+
+## Authoring
+SourceAssets/Environment/Aster.py builds editable Blender geometry and exports face-corner coordinates, split normals and UVs into Kit.json. Forms.cs imports those data in metres, creates local Mesh and Material assets and constructs articulated actor prefabs. Rooms.cs generates layouts, collision proxies, local light, shutters and instrument bindings. Animation is currently procedural. A saved .blend edit must be carried back to the export script before rebuilding. The generated JSON is versioned to support machines without Blender.

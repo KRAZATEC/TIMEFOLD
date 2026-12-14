@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 17:19:38Z" end-time="2026-12-14 17:19:39Z" duration="0.3484877">
+  <test-suite type="TestSuite" id="1007" name="Game" fullname="Game" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:19:38Z" end-time="2026-12-14 17:19:39Z" duration="0.348488" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="Timefold.PlayMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.PlayMode.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:19:38Z" end-time="2026-12-14 17:19:39Z" duration="0.337690" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25352" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="ProbeTest" fullname="ProbeTest" classname="ProbeTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:19:38Z" end-time="2026-12-14 17:19:39Z" duration="0.335558" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="SpecimenRuns" fullname="ProbeTest.SpecimenRuns" methodname="SpecimenRuns" classname="ProbeTest" runstate="Runnable" seed="1730727886" result="Passed" start-time="2026-12-14 17:19:38Z" end-time="2026-12-14 17:19:39Z" duration="0.314187" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[TF_PROBE started frame 17 components=True
+Saving results to: C:/Users/light/AppData/LocalLow/DefaultCompany/Game\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,55 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Reflection;
+using System.IO;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Timefold;
+using UnityEditor.SceneManagement;
+public class StationTests {
+    Session s;
+    const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+    IEnumerator WaitFor(System.Func<bool> when){
+        float until=Time.realtimeSinceStartup+40;
+        while(!when()){Assert.Less(Time.realtimeSinceStartup,until);yield return null;}
+    }
+    IEnumerator Fold(){
+        yield return s.StartCoroutine((IEnumerator)typeof(Session).GetMethod("Shift",Hidden).Invoke(s,null));
+    }
+    [UnityTest] public IEnumerator SessionAndRollback(){
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Timefold/Scenes/Boot.unity",new LoadSceneParameters(LoadSceneMode.Single));
+        yield return WaitFor(()=> (s=Object.FindFirstObjectByType<Session>()) && s.Mode==Session.ScreenMode.Title);
+        Assert.AreEqual(1,Object.FindObjectsByType<Session>(FindObjectsSortMode.None).Length);
+        string dir=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid().ToString());
+        var disk=new Checkpoints(dir);
+        typeof(Session).GetField("disk",Hidden).SetValue(s,disk);
+        GameObject.Find("Choose New game").GetComponent<Button>().onClick.Invoke();
+        yield return WaitFor(()=>s.Mode==Session.ScreenMode.Play);
+        Assert.AreEqual(2,SceneManager.sceneCount);
+        Assert.AreEqual(RoomId.ArchiveLobby,s.S.room);
+        s.mira.Place(new Vector3(0,.06f,-2.29f));yield return null;yield return null;
+        var obstacle=new GameObject("Invalid arrival",typeof(BoxCollider));
+        obstacle.layer=9;obstacle.transform.position=new Vector3(0,1,-2.29f);
+        yield return Fold();Assert.AreEqual(0,s.S.revision);Assert.AreEqual(Era.Later,s.S.era);
+        Object.Destroy(obstacle);yield return null;
+        var controller=(GameStateStore)typeof(Session).GetField("store",Hidden).GetValue(s);
+        int count=0;controller.EraChanged+=_=>count++;
+        var routine=s.StartCoroutine(Fold());
+        yield return WaitFor(()=>s.Step==Stage.Verify || s.Step==Stage.Resume);
+        Assert.AreEqual(Stage.Verify,s.Step);
+        Assert.AreEqual(Era.Later,s.S.era);
+        typeof(Session).GetField("interrupted",Hidden).SetValue(s,true);
+        yield return routine;
+        Assert.AreEqual(0,count);Assert.AreEqual(0,s.S.revision);Assert.AreEqual(Session.ScreenMode.Pause,s.Mode);
+        GameObject.Find("Choose Resume").GetComponent<Button>().onClick.Invoke();yield return null;
+        yield return Fold();Assert.AreEqual(1,count);Assert.AreEqual(Era.Earlier,s.S.era);
+        Assert.True(disk.Read("run",out var restored));Assert.AreEqual(1,restored.revision);
+        yield return Fold();Assert.AreEqual(2,count);Assert.AreEqual(Era.Later,s.S.era);
+        Assert.True(s.Room.wings[0].shell.activeSelf);Assert.False(s.Room.wings[1].shell.activeSelf);
+        Assert.AreEqual(1,Object.FindObjectsByType<Explorer>(FindObjectsSortMode.None).Length);
+    }
+}
+#endif

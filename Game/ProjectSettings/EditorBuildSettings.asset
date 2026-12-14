@@ -6,8 +6,26 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Timefold/Scenes/Boot.unity
+    guid: 461f3eea605669f478025e9cdf182768
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Persistent.unity
+    guid: f6715a4ab87eac2469ec0766cc66c9c4
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Frontend.unity
+    guid: 2d85fc24a890bcd4db5064af7b771fcd
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Rooms/R01_ArchiveLobby.unity
+    guid: 271d8a47069ee0a44a5a7297a524cb03
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Rooms/R02_MaintenanceGallery.unity
+    guid: 6ea7435b95ef0f142b2d39a08ce4f16f
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Rooms/R03_BotanicalLab.unity
+    guid: 3384efcc8e0d74744b387f6d88b58fc0
+  - enabled: 1
+    path: Assets/_Timefold/Scenes/Rooms/R04_ChronalCore.unity
+    guid: 6435f9f3ce3462646afd9d551d2f43e9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
