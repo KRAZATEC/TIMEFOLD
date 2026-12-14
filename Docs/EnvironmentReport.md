@@ -1,0 +1,6 @@
+# Environment audit · 14 December 2026
+Empty TIMELESS workspace at C:\Users\light\Downloads\TIMELESS, no repository or project at intake. Windows build 26300, about 46 GiB free at audit. Git and Git LFS 3.7 available. Unity Hub CLI 1.0.0-beta.13 is installed under Hub/resources outside PATH. Signed in and active license confirmed. Initial Pipeline status had zero instances. No separate Unity MCP exposed. CLI terms status unsupported. User authorized the installed editor. No credentials copied.
+
+Use installed 6000.2.6f1 with the bundled com.unity.template.urp-blank 17.0.14 and local offline player. This avoids an unverified upgrade to the planning baseline. Windows standalone and WebGL playback engines present. No Android module, platform tools on PATH, Apple host, Xcode or signing path observed at audit. Blender 5.3.1 ran in background with factory settings and FBX operator present. Use isolated background Blender and Unity batch sessions to protect unrelated work.
+
+Source brief checked against 43 PDF pages via pypdf, the Markdown design and both CSV inventories. The four-room scope, clue order, pre-final replay and offline constraints govern implementation. See QA and Progress for execution evidence.
