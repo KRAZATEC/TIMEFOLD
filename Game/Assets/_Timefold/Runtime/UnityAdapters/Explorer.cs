@@ -5,11 +5,19 @@ public sealed class Explorer:MonoBehaviour {
     public Transform[] arms=new Transform[2],elbows=new Transform[2],thighs=new Transform[2],knees=new Transform[2];
     CharacterController cc;
     Animator rig;
-    float actual,cooldown,contactTime;
+    float actual,cooldown,contactTime,stillTime,peak;
+    float nextSill;
+    bool sprint;
+    public void Crossing(bool approach,bool leaving){
+        if(Time.time<nextSill || Speed<.45f)return;
+        if(!approach && !leaving)return;
+        Act(leaving?"UpDeck":transform.forward.z<0?"DownDeck":"OverSill");
+        cooldown=.42f;nextSill=Time.time+.85f;
+    }
     Transform contact;
     static readonly int Pace=Animator.StringToHash("Pace");
     void Awake(){
-        var controller=Resources.Load<RuntimeAnimatorController>("Mira");
+        var controller=Resources.Load<RuntimeAnimatorController>("FieldSuit");
         if(controller){
             rig=gameObject.AddComponent<Animator>();
             rig.runtimeAnimatorController=controller;
@@ -30,12 +38,13 @@ public sealed class Explorer:MonoBehaviour {
                 knees[i].localRotation*=Quaternion.Euler(bend,0,0);
             }
         }
-        if(contact){
+        if(contact && contactTime<.78f){
             contactTime+=Time.deltaTime;
             float w=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((contactTime-.1f)/.26f,(.74f-contactTime)/.2f)));
             for(int i=0;i<2;i++){
                 Transform arm=arms[i],elbow=elbows[i];
-                Vector3 target=contact.TransformPoint(new Vector3((i*2-1)*.151f,.053f,-.04f));
+                bool lever=contact.parent.name=="Lever"||contact.parent.name=="Brake";
+                Vector3 target=contact.TransformPoint(new Vector3((i*2-1)*(lever?.191f:.151f),lever?.295f:.05f,lever?-.19f:-.145f));
                 Vector3 v=target-arm.position;
                 if(v.sqrMagnitude<.0001f)continue;
                 float d=Mathf.Clamp(v.magnitude,.09f,.567f);
@@ -62,15 +71,16 @@ public sealed class Explorer:MonoBehaviour {
     public void Aim(Transform t,float dt){
         Vector3 delta=t.position-transform.position;delta.y=0;
         if(delta.sqrMagnitude>.001f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(delta),dt*690);
-        float approach=Mathf.Min(.065f,Mathf.Max(0,delta.magnitude-.99f));
+        float approach=Mathf.Min(.08f,Mathf.Max(0,delta.magnitude-1.015f));
         cc.Move(delta.normalized*Mathf.Min(approach,dt*1.45f));
         velocity=Vector3.zero;
     }
     public void Move(Vector2 input,bool run,float dt){
+        sprint=run;
         Vector3 goal=Quaternion.Euler(0,yaw,0)*new Vector3(input.x,0,input.y)*(run?4:2);
         if(rig && cooldown<=0 && velocity.magnitude<.1f && goal.sqrMagnitude>.15f){
             float turn=Vector3.SignedAngle(transform.forward,goal,Vector3.up);
-            if(Mathf.Abs(turn)>65){Act(turn>0?"TurnRight":"TurnLeft");cooldown=.33f;}
+            if(Mathf.Abs(turn)>65){Act((Mathf.Abs(turn)>128?"Pivot":"Turn")+(turn>0?"Right":"Left"));cooldown=.33f;}
         }
         velocity=Vector3.MoveTowards(velocity,goal,dt*(goal.sqrMagnitude>0?10:14));
         vertical=cc.isGrounded?-1.2f:Mathf.Max(-14,vertical-21*dt);
@@ -85,9 +95,12 @@ public sealed class Explorer:MonoBehaviour {
         if(rig){
             cooldown-=dt;
             rig.SetFloat(Pace,speed,.08f,dt);
+            peak=Mathf.Max(speed,peak);
+            stillTime=use||shift||speed>.09f?0:stillTime+dt;
             if(!use && !shift && cooldown<=0){
-                if(actual<.09f && speed>.09f){Act("Launch");cooldown=.24f;}
-                else if(actual>.09f && speed<.09f){Act("BrakeStep");cooldown=.2f;}
+                if(stillTime>6){Act(((int)Time.time/6)%2==0?"ReadDevice":"Observe");stillTime=0;}
+                if(actual<.09f && speed>.09f){Act(sprint?"RunStart":"Launch");cooldown=.24f;}
+                else if(actual>.09f && speed<.09f){Act(peak>2.6f?"RunStop":"BrakeStep");peak=0;cooldown=.23f;}
             }
             actual=speed;
             return;

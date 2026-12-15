@@ -37,6 +37,46 @@ public class Rules {
         Assert.False(new Snapshot{CoreStabilized=true}.Valid);
         Assert.False(new Snapshot{PowerIndex=100}.Valid);
     }
+    [Test]public void UpgradeAndFailedReplacement(){
+        var dir=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());
+        Directory.CreateDirectory(dir);
+        string file=Path.Combine(dir,"run.json");
+        Shift();Do(Command.Lever);
+        var json=UnityEngine.JsonUtility.ToJson(g.Current);
+        string hash;
+        using(var sha=System.Security.Cryptography.SHA256.Create())
+            hash=Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json)));
+        string old="{\"schema\":1,\"content\":1,\"body\":\""+json.Replace("\"","\\\"")+"\",\"hash\":\""+hash+"\"}";
+        File.WriteAllText(file,old);
+        var saves=new Checkpoints(dir);
+        Assert.True(saves.Read("run",out var checkpoint));
+        Assert.True(checkpoint.Complete);
+        using(var locked=new FileStream(file+".tmp",FileMode.Create,FileAccess.Write,FileShare.None))
+            Assert.False(saves.Write("run",checkpoint));
+        Assert.AreEqual(old,File.ReadAllText(file));
+        Assert.True(saves.Write("run",checkpoint));
+        Assert.AreEqual(old,File.ReadAllText(file+".bak"));
+        string current=File.ReadAllText(file);
+        StringAssert.Contains("\"schema\":2",current);
+        File.WriteAllText(file,current.Replace("\"schema\":2","\"schema\":1"));
+        Assert.True(saves.Read("run",out _));Assert.True(saves.Recovered);
+        File.WriteAllText(file,current.Replace("\"content\":1","\"content\":99"));
+        Assert.False(saves.Read("run",out _));Assert.False(saves.Write("run",checkpoint));
+    }
+    [Test]public void ExhaustiveCoreSettings(){
+        int solved=0;
+        for(int p=0;p<4;p++)for(int c=0;c<4;c++)for(int phase=0;phase<4;phase++){
+            var s=new Snapshot{room=RoomId.ChronalCore,ServiceShutterRaised=true,BrakeLocked=true,LiftDock=Dock.ServiceBridge,
+                FlowEnabled=true,IrrigationRoute=Route.Trellis,InstructionsRead=true,PowerIndex=p,CoolantIndex=c,PhaseIndex=phase};
+            Assert.True(s.Valid);
+            var state=new GameStateStore(s);
+            bool ok=state.Execute(Command.Stabilize,0)==null;
+            Assert.AreEqual(p==2 && c==3 && phase==1,ok);
+            if(ok)solved++;
+            else Assert.AreEqual(0,state.Current.revision);
+        }
+        Assert.AreEqual(1,solved);
+    }
     [Test]public void SaveIntegrity(){
         var dir=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());
         var saves=new Checkpoints(dir);

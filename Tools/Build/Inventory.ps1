@@ -1,24 +1,24 @@
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $manifest=Import-Csv "$root/Docs/Reference/Timefold-Asset-Manifest.csv"
 $backlog=Import-Csv "$root/Docs/Reference/Timefold-Implementation-Backlog.csv"
-$gaps=@('ENV-007','ENV-010','R01-003','R03-003','ANIM-P07','ANIM-P08','VFX-004','SHD-002','SHD-003','SHD-004','LGT-002','LGT-003','AUD-005')
+$gaps=@('ANIM-P07','R01-003')
 $results=foreach($a in $manifest){
     $path=switch -Regex ($a.AssetID){
-        '^ENV-|^R0|^PROP-' {'Editor/Rooms.cs';break}
-        '^CHAR-' {'Editor/Forms.cs and Prefabs';break}
+        '^ENV-|^R0|^PROP-' {'Editor/Rooms.cs, Dressing.cs and Finish.cs';break}
+        '^CHAR-' {'Editor/Forms.cs, Finish.cs and Prefabs';break}
         '^ANIM-P' {'Animations/Resources and Editor/MotionLibrary.cs';break}
-        '^ANIM-D' {'Runtime/Bootstrap/Session.cs';break}
+        '^ANIM-D' {'Runtime/Bootstrap/Session.cs and UnityAdapters/DroneMotion.cs';break}
         '^ANIM-M' {'Runtime/UnityAdapters/StationRoom.cs';break}
-        '^SHD-' {'Art/Materials';break}
+        '^SHD-' {'Art/Materials, Editor/Finish.cs and Shaders';break}
         '^UI-|^BRAND-' {'Runtime/Presentation/Overlay.cs';break}
         '^VFX-' {'Runtime/UnityAdapters/Airborne.cs and StationRoom.cs';break}
-        '^AUD-' {'Runtime/Presentation/Soundscape.cs';break}
-        '^LGT-' {'Lighting/Optics.asset and StationRoom.cs';break}
+        '^AUD-' {'Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer';break}
+        '^LGT-' {'Lighting, Editor/Lighting.cs and StationRoom.cs';break}
         '^DIA-' {'Runtime/Bootstrap/Menus.cs and Session.cs';break}
         '^HAP-' {'Runtime/Bootstrap/Session.cs';break}
         default {'Review needed'}
     }
-    if($gaps -contains $a.AssetID){$path='No dedicated deliverable'}
+    if($gaps -contains $a.AssetID){$path='Excluded from this route. See QA/v020/Production.md'}
     "| $($a.AssetID) | $($a.AssetOrSet) | $path |"
 }
 $tasks=foreach($b in $backlog){
@@ -28,7 +28,7 @@ $tasks=foreach($b in $backlog){
         '^G06|^G12' {'Station, Menus and EditMode';break}
         '^G07' {'Shift and PlayMode';break}
         '^G09' {'Checkpoints and EditMode';break}
-        '^G08|^G10|^G11|^G13' {'Session and WindowsTraversal.txt';break}
+        '^G08|^G10|^G11|^G13' {'Session and v020/Route.txt';break}
         '^G14|^G16|^G17' {'ArtAndMotionBible, Content.json and Craft';break}
         '^G15' {'MotionLibrary and Explorer';break}
         '^G18' {'Soundscape';break}

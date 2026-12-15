@@ -7,10 +7,11 @@ namespace Timefold {
 public sealed partial class Session:MonoBehaviour {
     public Explorer mira;
     public Transform ori;
+    DroneMotion drone;
     public Camera view;
     readonly RoomLoader loader=new RoomLoader();
     readonly InteractionCoordinator pending=new InteractionCoordinator();
-    Airborne air;
+    Airborne air;RenderBudget budget;
     GameStateStore store=new GameStateStore(default);
     Checkpoints disk;Options options;Controls input;Overlay ui;Soundscape sound;
     public StationRoom Room {get;private set;}
@@ -18,6 +19,7 @@ public sealed partial class Session:MonoBehaviour {
     public Stage Step {get;private set;}
     public Control Focus {get;private set;}
     bool lost,interrupted;float beat,clock,lastUse;int near=-1;
+    bool lastPad;
     string lastVerb;int lastRev=-1;Control lastControl;
     static readonly string[] Names={"R01_ArchiveLobby","R02_MaintenanceGallery","R03_BotanicalLab","R04_ChronalCore"};
     static readonly string[] Lines={"Mira? Twenty years. I kept the archive light on.","The carrier was here before the deck fell.","These leaves remember the old water lines.","The core lost its settings. We need the original instructions."};
@@ -25,7 +27,11 @@ public sealed partial class Session:MonoBehaviour {
     static Vector3 Entry=>new Vector3(0,.075f,-2.29f);
     static Vector3 Landing=>new Vector3(0,.075f,7.46f);
     void Start(){
-        options=Options.Load();options.Apply();input=new Controls();
+        drone=ori.GetComponent<DroneMotion>();
+        options=Options.Load();options.Apply();budget=gameObject.AddComponent<RenderBudget>();budget.Select(options.quality,view);input=new Controls();input.Layout(options.swap);
+#if TF_ROUTE
+        options.swap=false;input.Layout(false);
+#endif
         #if TF_ROUTE
         disk=new Checkpoints(Path.Combine(Application.temporaryCachePath,"Route-"+Guid.NewGuid()));
 #else
@@ -33,7 +39,7 @@ public sealed partial class Session:MonoBehaviour {
 #endif
         sound=gameObject.AddComponent<Soundscape>();sound.Init();
         ui=new GameObject("Aster interface",typeof(RectTransform)).AddComponent<Overlay>();
-        ui.Init();ui.Large=options.large;ui.Click=()=>sound.Cue(0);
+        ui.Init();ui.Reduced=options.reduced;ui.Large=options.large;ui.Click=()=>sound.Cue(0);
         StartCoroutine(Load(false));
     }
     IEnumerator Load(bool playing){
@@ -75,14 +81,15 @@ public sealed partial class Session:MonoBehaviour {
         Save();Pause();
     }
     void OnDestroy(){input?.Dispose();}
-    void LateUpdate(){input?.Clear();}
-    void Update(){
+    // Keep touch clicks queued if the EventSystem updates after this component.
+    void Update(){try{Tick();}finally{input?.Clear();}}
+    void Tick(){
         if(input==null||Mode==ScreenMode.Loading||!Room)return;
         float dt=Mathf.Min(.05f,Time.deltaTime);
-        sound.Mix(options.master,options.score,options.ambient,options.effects,S.era==Era.Earlier,S.room==RoomId.BotanicalLab);
+        sound.Mix(options.master,options.score,options.ambient,options.effects,S.era==Era.Earlier,S.room==RoomId.BotanicalLab,S.room==RoomId.MaintenanceGallery,S.CoreStabilized);
         if(Mode!=ScreenMode.Play){
             if(Mode==ScreenMode.Ending){Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);if(input.Use||input.Pause)Finish();return;}
-            if(!inRun)Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);
+            if(!inRun){Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);}
             if(input.Pause){if(Mode==ScreenMode.Log||Mode==ScreenMode.Pause)Resume();else if(Mode==ScreenMode.Dialog)Back();else if(Mode==ScreenMode.Credits){if(inRun)Finish();else Title();}}
             return;
         }
@@ -93,6 +100,11 @@ public sealed partial class Session:MonoBehaviour {
         Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);
         if(!pending.Busy){
             mira.Move(input.Motion,input.Run,dt);
+            Room.SampleProbe(mira.transform.position);
+            if(Room.Gap && S.Complete){
+                float z=mira.transform.position.z;
+                mira.Crossing(Mathf.Abs(z-1.75f)<.25f,Mathf.Abs(z-6.8f)<.22f);
+            }
             if(mira.transform.position.y<-.24f){mira.Place(Entry);ui.Say("Back on solid ground. Stay on the marked crossing.");}
             var look=input.Look*options.sensitivity;if(options.invert)look.y=-look.y;
             mira.CameraStep(view,look,dt,input.Center);
@@ -173,14 +185,17 @@ public sealed partial class Session:MonoBehaviour {
         Focus=null;Search();
     }
     void Refresh(){
-        if(lastRev==S.revision && lastControl==Focus && lastVerb==(near<0?"far":"near"))return;
-        lastRev=S.revision;lastControl=Focus;lastVerb=near<0?"far":"near";
+        if(lastPad==input.Pad && lastRev==S.revision && lastControl==Focus && lastVerb==(near<0?"far":"near"))return;
+        lastPad=input.Pad;lastRev=S.revision;lastControl=Focus;lastVerb=near<0?"far":"near";
         bool earlier=S.era==Era.Earlier;int r=(int)S.room;
         string goal=S.CoreStabilized?"Walk through the coast gate.":S.Complete?(earlier?"Return to the rings and shift back.":"Cross the threshold ahead."):
             r==3 && S.InstructionsRead?(earlier?"Return to the later core.":"Set the three indices and sync."):earlier?EarlyGoals[r]:LateGoals[r];
-        string verb=Focus==null?"":(input.Touch?"Use    ":input.Pad?"[A]   ":"[E]   ")+Verb(Focus.command);
-        if(near>=0&&!S.CoreStabilized)verb+=(verb==""?"":"     /     ")+(input.Touch?"Shift":input.Pad?"[RB]  Shift":"[Q]  Shift");
-        if(verb=="" && S.revision==0)verb=input.Touch?"Drag the left pad to walk":input.Pad?"Left stick   /   Walk to the rings":"WASD   /   Walk to the rings";
+        string use=options.swap?(lastPad?"[RB]   ":"[Q]   "):(lastPad?"[A]   ":"[E]   ");
+        string fold=options.swap?(lastPad?"[A]   ":"[E]   "):(lastPad?"[RB]   ":"[Q]   ");
+        string verb=Focus==null?"":(input.Touch?"Use    ":use)+Verb(Focus.command);
+        if(near>=0&&!S.CoreStabilized)verb+=(verb==""?"":"     /     ")+(input.Touch?"Shift":fold+"Shift");
+        if(verb=="" && S.revision==0)verb=input.Touch?(options.left?"Drag the right pad to walk":"Drag the left pad to walk"):input.Pad?"Left stick   /   Walk to the rings":"WASD   /   Walk to the rings";
+        ui.Shortcuts(lastPad);
         ui.Guide("0"+(r+1)+"    /    "+Locations[r]+"      +      "+(earlier?"EARLIER":"LATER"),goal,verb);
     }
     string Verb(Command c)=>c switch{
@@ -189,6 +204,7 @@ public sealed partial class Session:MonoBehaviour {
         Command.Stabilize=>"Stabilize",_=>c+"   /   "+StationRoom.Describe(c,S)
     };
     void Drone(float dt){
+        drone.Advance(dt,options.reduced,beat,Focus!=null);
         beat=Mathf.Max(0,beat-dt);
         var p=mira.transform.position+Vector3.up*1.55f;
         Vector3 offset=Quaternion.Euler(0,mira.yaw,0)*new Vector3(1.09f,.14f+(options.reduced?0:Mathf.Sin(Time.time*2.7f)*.123f+beat*.33f),.4f);
@@ -212,6 +228,3 @@ public sealed partial class Session:MonoBehaviour {
     }
 }
 }
-
-
-

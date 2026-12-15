@@ -1,9 +1,19 @@
 using UnityEngine;
 using System;
+using UnityEngine.Audio;
 namespace Timefold {
 public sealed class Soundscape:MonoBehaviour,ISound {
-    readonly AudioClip[] tones=new AudioClip[8];
-    AudioSource fx,air,music;
+    readonly AudioClip[] tones=new AudioClip[13];
+    AudioSource fx,air,music,console,ori,gears,hum;
+    AudioMixer mixer;
+    bool metal,plant,alternate;
+    float settle;
+    AudioSource Channel(string group){
+        var channel=gameObject.AddComponent<AudioSource>();
+        channel.playOnAwake=false;
+        channel.outputAudioMixerGroup=mixer.FindMatchingGroups(group)[0];
+        return channel;
+    }
     static AudioClip Compose(string name,float seconds,params double[] hz){
         const int sr=24000;int length=(int)(sr*seconds);
         float[] y=new float[length];var rng=new System.Random(85);
@@ -19,11 +29,12 @@ public sealed class Soundscape:MonoBehaviour,ISound {
         }
         var clip=AudioClip.Create(name,length,1,sr,false);clip.SetData(y,0);return clip;
     }
-    AudioSource Loop(AudioClip clip){
-        var s=gameObject.AddComponent<AudioSource>();s.clip=clip;s.loop=true;s.Play();return s;
+    AudioSource Loop(string bus,AudioClip clip){
+        var s=Channel(bus);s.volume=0;s.clip=clip;s.loop=true;s.Play();return s;
     }
     public void Init(){
-        fx=gameObject.AddComponent<AudioSource>();
+        mixer=Resources.Load<AudioMixer>("Aster");
+        fx=Channel("Effects");console=Channel("UI");ori=Channel("Dialogue");gears=Channel("Effects");
         tones[0]=Compose("Tap",.18f,621,932);
         tones[1]=Compose("Sole",.14f,75,0,0);
         tones[2]=Compose("Detent",.44f,84,170,0);
@@ -32,14 +43,43 @@ public sealed class Soundscape:MonoBehaviour,ISound {
         tones[5]=Compose("Bearing",1.6f,43,52,97,0);
         tones[6]=Compose("Aligned",2.3f,147,220,294,370,440,554);
         tones[7]=Compose("Denied",.35f,110,116);
-        air=Loop(Compose("Surf",9,0,0,48,52,72));music=Loop(Compose("Over the bay",16,110,164.81,220,246.94,329.63,415.3));
+        tones[8]=Compose("Grate",.19f,120,302,600,0);
+        tones[9]=Compose("Trellis",.22f,46,58,0,0);
+        tones[10]=Compose("Canvas",.115f,0,0,0);
+        tones[11]=Compose("Ratchet",.31f,65,123,398,0);
+        tones[12]=Compose("Charge",.34f,440,660,880);
+        hum=Loop("Ambience",Compose("Circulation",7,54,58,108,216,0));
+        air=Loop("Ambience",Compose("Surf",9,0,0,48,52,72));music=Loop("Music",Compose("Over the bay",16,110,164.81,220,246.94,329.63,415.3));
     }
-    public void Mix(float master,float score,float ambience,float effects,bool earlier,bool lab){
+    public void Mix(float master,float score,float ambience,float effects,bool earlier,bool lab,bool bridge,bool aligned){
+        metal=bridge;plant=lab;
+        console.volume=effects*.72f;ori.volume=effects;gears.volume=effects*.72f;
+        if(settle>0 && (settle-=Time.unscaledDeltaTime)<=0)gears.PlayOneShot(tones[11],.55f);
+        hum.volume=Mathf.MoveTowards(hum.volume,ambience*(earlier?.31f:.04f),Time.unscaledDeltaTime*.3f);
         AudioListener.volume=master;fx.volume=effects;
         air.volume=.24f*ambience;music.volume=.55f*score;
-        music.pitch=Mathf.MoveTowards(music.pitch,lab?.75f:earlier?1.125f:1,Time.unscaledDeltaTime*.24f);
-        air.pitch=earlier?.67f:1;
+        music.pitch=Mathf.MoveTowards(music.pitch,aligned?1.25f:lab?.75f:earlier?1.125f:1,Time.unscaledDeltaTime*.24f);
+        air.pitch=earlier?.67f:lab?.86f:1;
     }
-    public void Cue(int id)=>fx.PlayOneShot(tones[id],id==1?.27f:.82f);
+    public void Cue(int id){
+        switch(id){
+            case 0:console.PlayOneShot(tones[id]);break;
+            case 1:
+                alternate=!alternate;
+                fx.PlayOneShot(tones[plant?9:metal?8:1],alternate?.24f:.31f);
+                fx.PlayOneShot(tones[10],.06f);
+                break;
+            case 3:fx.PlayOneShot(tones[12],.51f);fx.PlayOneShot(tones[3],.83f);break;
+            case 4:ori.PlayOneShot(tones[4],.67f);break;
+            case 5:gears.PlayOneShot(tones[5],.72f);settle=1.12f;break;
+            default:fx.PlayOneShot(tones[id],.79f);break;
+        }
+    }
+    void OnDestroy(){
+        foreach(var clip in tones)if(clip)Destroy(clip);
+        if(air)Destroy(air.clip);
+        if(music)Destroy(music.clip);
+        if(hum)Destroy(hum.clip);
+    }
 }
 }

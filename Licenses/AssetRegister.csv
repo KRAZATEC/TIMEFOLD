@@ -1,9 +1,13 @@
 Group,Source,Origin,Scale,Pivot,Collision,LOD,Surface,Rig,Era,Status
-Station forms,SourceAssets/Environment/Aster.py and Aster.blend,Original generated for TIMEFOLD,metres,centred forms,boxes,separate LODs pending,procedural URP materials,rigid,Both,Imported
-Station modules and mechanisms,Game/Assets/_Timefold/Editor/Rooms.cs,Original project code,metres,assembly origins,controlled boxes,pending,URP Lit,scripted pivots,Both,Provisional
-Mira and device,Game/Assets/_Timefold/Editor/Forms.cs,Original project code,metres,feet,character controller,pending,enamel and visor,procedural articulated pivots,Both,Provisional
-ORI,Game/Assets/_Timefold/Editor/Forms.cs,Original project code,metres,body,nonblocking,pending,enamel and emissive,hover,Both,Provisional
-Runtime music and cues,Game/Assets/_Timefold/Runtime/Presentation/Soundscape.cs,Original synthesized audio,n/a,n/a,n/a,n/a,24 kHz mono,n/a,Both,Provisional
+Station forms,SourceAssets/Environment/Aster.py and Aster.blend,Original generated for TIMEFOLD,metres,centred forms,proxy boxes,single mesh per kit part,Kit.json face-corner data,rigid,Both,Editor-generated UV2 on structural Panel
+Station and machinery,Game/Assets/_Timefold/Editor/Rooms.cs and Dressing.cs,Original project code,metres,assembly origins,controlled boxes,build-time grouping by material and position,URP Lit and Glazing,scripted pivots,Both,Rooms validated in editor and native route
+Salt ferns and ivy,Game/Assets/_Timefold/Editor/Rooms.cs and Dressing.cs,Original project code,metres,stem base,none,full and reduced blade groups then distance cull,256px leaf patterns,wind sway,Both,Visual distance tuning ongoing
+Mira and device,Game/Assets/_Timefold/Editor/Forms.cs and Finish.cs,Original project code,metres,feet,CharacterController,single hero mesh set,enamel and visor and Pulse,articulated pivots,Both,Hands aligned by procedural reach
+ORI,Game/Assets/_Timefold/Editor/Forms.cs and Finish.cs,Original project code,metres,body,nonblocking,single hero mesh set,enamel and emissive,DroneMotion and Session,Both,Camera and obstacle avoidance
+Mira animation,Game/Assets/_Timefold/Editor/MotionLibrary.cs,Original project curves,metres,Spine,controller owns motion,n/a,n/a,31 clips and blend tree,Both,Clip bindings audited
+Coast and lighting,Game/Assets/_Timefold/Editor/Lighting.cs and Shaders,Original project code,metres,room anchor,none,n/a,512 half linear diffuse and 64 cube,15 ambient samples,Both,Distinct per wing
+Material surface maps,Game/Assets/_Timefold/Editor/Finish.cs,Original generated for TIMEFOLD,n/a,n/a,n/a,mipmaps,256px generated patterns,n/a,Both,Editor reproducible
+Runtime music and cues,Game/Assets/_Timefold/Runtime/Presentation/Soundscape.cs,Original synthesized audio,n/a,n/a,n/a,n/a,24 kHz mono,Audio/Resources/Aster.mixer,Both,Physical listening tests pending
+Orbit mark and user interface,Game/Assets/_Timefold/Editor/Badge.cs and Runtime/Presentation/Overlay.cs,Original project code,n/a,safe area,n/a,n/a,512px emblem and TMP,n/a,Both,Generated emblem
 Liberation Sans,Game/Assets/TextMesh Pro/Fonts,Unity bundled TMP Essentials SIL Open Font License 1.1,n/a,n/a,n/a,n/a,SDF atlas,n/a,Both,See adjacent OFL text
 URP template and TMP resources,Game/Packages and Game/Assets/TextMesh Pro,Unity distribution subject to bundled terms,n/a,n/a,n/a,n/a,Template assets,n/a,Both,See package licenses
-Mira animation,Game/Assets/_Timefold/Editor/MotionLibrary.cs,Original project curves,metres,Spine,controller owns motion,n/a,n/a,21 clips and blend tree,Both,Provisional

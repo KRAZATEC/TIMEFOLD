@@ -19,6 +19,7 @@ public static partial class StationBuilder {
         var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,path);}
         ColorUtility.TryParseHtmlString("#"+hex,out Color c);
+        mat.shader=Shader.Find("Universal Render Pipeline/Lit");
         mat.color=c; mat.enableInstancing=true;
         mat.SetFloat("_Smoothness",shine); mat.SetFloat("_Metallic",metal);
         if(emission>0){mat.EnableKeyword("_EMISSION");mat.SetColor("_EmissionColor",c.linear*emission);}
@@ -42,7 +43,8 @@ public static partial class StationBuilder {
                 uv[i]=new Vector2(f.uv[2*i],f.uv[2*i+1]);
             }
             mesh.vertices=v;mesh.normals=n;mesh.uv=uv;mesh.triangles=Enumerable.Range(0,v.Length).ToArray();
-            mesh.RecalculateTangents();mesh.RecalculateBounds();EditorUtility.SetDirty(mesh);meshes[f.name]=mesh;
+            mesh.RecalculateTangents();
+            if(f.name=="Panel")Unwrapping.GenerateSecondaryUVSet(mesh);mesh.RecalculateBounds();EditorUtility.SetDirty(mesh);meshes[f.name]=mesh;
         }
         Make("Ink","162636",.45f);Make("Black","0D1520",.1f,.22f);
         Make("Ivory","F0E4CB");Make("Hull","809CAB",.4f);Make("Floor","486377",.3f);
@@ -53,6 +55,7 @@ public static partial class StationBuilder {
         Make("Ice","15E6D4",.1f,.43f,2.7f);Make("Sun","FF931C",.1f,.45f,2.5f);
         Make("Snow","D3FCFF",0,.5f,2);Make("Sea","398998",.32f,.88f);
         Make("Root","785034",.03f,.16f);Make("Sky","A5E1E4",0,.25f,.55f);
+        Surfaces();
         MotionLibrary.Create();
         MakeActors();
     }
@@ -95,7 +98,7 @@ public static partial class StationBuilder {
         Part(body,"Boot","Black",0,.27f,-.228f,.39f,.5f,.211f);
         Part(body,"Boot","Ivory",0,.27f,-.271f,.36f,.46f,.19f);
         Loop(body,"Ink",0,.295f,-.373f,.298f,false,"Gasket");
-        Loop(body,"Ice",0,.295f,-.389f,.213f);
+        Loop(body,"Charge",0,.295f,-.389f,.213f);
         Box(body,"Ice",0,.295f,-.392f,.028f,.108f,.02f,28);
         for(int i=0;i<2;i++){
             int s=i*2-1;
@@ -121,6 +124,7 @@ public static partial class StationBuilder {
         var cc=root.gameObject.AddComponent<CharacterController>();
         cc.height=1.81f;cc.center=Vector3.up*.91f;cc.radius=.3f;cc.slopeLimit=46;cc.stepOffset=.26f;cc.skinWidth=.025f;
         root.gameObject.layer=2;
+        SuitDetail(body,head,actor);
         mira=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Root+"Prefabs/Mira.prefab");
         UnityEngine.Object.DestroyImmediate(root.gameObject);
         root=Node(null,"ORI");
@@ -132,9 +136,8 @@ public static partial class StationBuilder {
             Part(root,"Suit","Orange",side*.31f,.148f,0,.07f,.218f,.12f,0,0,-24*side);
         }
         Loop(root,"Ice",0,-.18f,0,.21f,true);
+        DroneDetail(root);
         ori=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Root+"Prefabs/ORI.prefab");
         UnityEngine.Object.DestroyImmediate(root.gameObject);
     }
 }
-
-

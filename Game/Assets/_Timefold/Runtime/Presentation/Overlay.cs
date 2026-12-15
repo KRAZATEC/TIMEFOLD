@@ -10,7 +10,16 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
     RectTransform safe,page,buttons;
     Image veil;
     TMP_Text title,task,prompt,caption,status;
-    float expires;
+    float expires,appear;
+    TMP_Text shortcuts;
+    CanvasGroup entrance;
+    RectTransform deck;
+    Rect lastBounds;
+    int retain=-1;
+    public bool Reduced{get;set;}
+    public void Shortcuts(bool pad){
+        if(shortcuts)shortcuts.text=pad?"[Y]   JOURNAL      [X]   HINT      [MENU]   PAUSE":"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE";
+    }
     int row;bool big;
     public static readonly Color ink=new Color(.029f,.075f,.112f,.958f),ice=new Color(.43f,1,.91f),white=new Color(.95f,.951f,.88f),gold=new Color(1,.726f,.338f);
     public Action Click;
@@ -39,12 +48,20 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
         veil=Tint(Rect(transform,"Fold",0,0,1,1),Color.clear); Fill(veil.rectTransform);veil.enabled=false;
     }
     void Resize(){
-        var a=Screen.safeArea;if(a.width<1||a.height<1){Fill(safe);return;}
+        var a=lastBounds=Screen.safeArea;if(a.width<1||a.height<1){Fill(safe);return;}
         safe.anchorMin=new Vector2(a.xMin/Screen.width,a.yMin/Screen.height);
         safe.anchorMax=new Vector2(a.xMax/Screen.width,a.yMax/Screen.height);
         safe.offsetMin=safe.offsetMax=Vector2.zero;
     }
-    void Update(){if(caption && Time.unscaledTime>expires)caption.transform.parent.gameObject.SetActive(false);}
+    void Update(){
+        if(Screen.safeArea!=lastBounds)Resize();
+        if(caption && Time.unscaledTime>expires)caption.transform.parent.gameObject.SetActive(false);
+        if(entrance && appear<1){
+            appear=Reduced?1:Mathf.Clamp01(appear+Time.unscaledDeltaTime*5);
+            entrance.alpha=Mathf.Lerp(.38f,1,appear);
+            deck.anchoredPosition=new Vector2(-20*Mathf.Pow(1-appear,3),0);
+        }
+    }
     public void Mask(float alpha,bool warm=false){
         veil.enabled=alpha>.001f;
         veil.color=warm?new Color(.85f,.992f,.98f,alpha):new Color(.018f,.049f,.082f,alpha);
@@ -55,24 +72,36 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
         EventSystem.current.SetSelectedGameObject(null);row=0;
     }
     public void Panel(string name,string text="",bool main=false){
+        bool same=title && title.text==name && deck;
+        var selected=EventSystem.current.currentSelectedGameObject;
+        retain=same && selected && selected.transform.parent==buttons?selected.transform.GetSiblingIndex():0;
         Clear();
-        var panel=Rect(page,"Deck",0,0,main?548:660,0);
+        var panel=deck=Rect(page,"Deck",0,0,main?548:660,0);
         panel.anchorMax=new Vector2(0,1);panel.anchorMin=Vector2.zero;Tint(panel,ink);
-        Tint(Rect(panel,"Pulse",56,-66,52,4),ice);
-        Txt(panel,"A S T E R     /     R E S E A R C H    S T A T I O N",56,-85,458,26,16,ice,true);
-        title=Txt(panel,name,51,-113,main?474:570,main?96:76,main?81:52,white,true);
-        if(main)title.characterSpacing=3;
+        appear=same||Reduced?1:0;
+        entrance=panel.gameObject.AddComponent<CanvasGroup>();
+        var badge=Rect(panel,"Aster orbit",54,-49,56,56);
+        badge.gameObject.AddComponent<RawImage>().texture=Resources.Load<Texture2D>("Orbit");
+        Txt(panel,"A S T E R    /    FIELD DIVISION",127,-51,367,28,17,ice,true);
+        Txt(panel,"COASTAL RESEARCH STATION",128,-77,355,20,13,new Color(.62f,.76f,.8f),true);
+        Tint(Rect(panel,"Light",0,0,2,720,1,1),new Color(.29f,.72f,.71f,.47f));
+        title=Txt(panel,name,51,-113,main?474:570,main?96:76,main?76:52,white,true);
+        if(main){
+            title.text="TIME<color=#72F9DA>FOLD</color>";title.characterSpacing=2.2f;
+            Tint(Rect(panel,"Index",57,-212,40,3),gold);
+            Tint(Rect(panel,"Index track",100,-213,385,1),new Color(.28f,.46f,.51f));
+        }
         float h=text.Length>180?237:text.Length>85?156:text==""?0:69;
-        if(h>0)Txt(panel,text,58,main?-214:-191,main?429:547,h,big?27:22,white);
+        if(h>0)Txt(panel,text,58,main?-228:-191,main?429:547,h,big?27:22,white);
         buttons=Rect(panel,"Actions",56,-(main?322:211+h),main?429:546,380);
-        Txt(panel,"+     20 YRS                                      TF    /    01",56,-659,480,32,15,new Color(.58f,.72f,.74f),true);
+        Txt(panel,"01     /     04                 T I D A L    A R C H I V E",56,-659,480,32,15,new Color(.58f,.72f,.74f),true);
     }
     public void Item(string label,Action act,bool compact=false){
         float h=compact?48:57;
         float width=buttons.sizeDelta.x;
         var r=Rect(buttons,"Choose "+label,0,-row*h,width,h-6);
         var b=ButtonAt(r,label,act,false);
-        if(row++==0)EventSystem.current.SetSelectedGameObject(b.gameObject);
+        if(row++==retain)EventSystem.current.SetSelectedGameObject(b.gameObject);
     }
     Button ButtonAt(RectTransform r,string text,Action act,bool touch){
         var bg=Tint(r,Color.white);bg.raycastTarget=true;
@@ -97,7 +126,7 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
         status=Type(Rect(page,"Status",0,12,700,33,.5f,0),"",17,gold,TextAlignmentOptions.Center,true);
         if(!touch){
             var hints=Rect(page,"Shortcuts",-27,-24,481,50,1,1);Tint(hints,ink);
-            Type(Rect(hints,"Keys",14,-2,452,46),"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE",18,white,TextAlignmentOptions.Center,true);
+            shortcuts=Type(Rect(hints,"Keys",14,-2,452,46),"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE",18,white,TextAlignmentOptions.Center,true);
         }
         else{
             for(int i=0;i<3;i++){
@@ -106,8 +135,8 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
             float ax=left?0:1;int sign=left?1:-1;
             ButtonAt(Rect(page,"Fold",sign*32,166,168,79,ax,0),"Shift",()=>action(3),true);
             ButtonAt(Rect(page,"Use",sign*32,48,192,104,ax,0),"Use",()=>action(4),true);
-            var stick=Rect(page,"Move",-sign*54,59,158,158,1-ax,0);Tint(stick,new Color(.025f,.12f,.18f,.54f));
-            Type(Rect(stick,"Stick",0,0,158,158),"MOVE",19,white,TextAlignmentOptions.Center,true);
+            var stick=Rect(page,"Move",-sign*54,59,158,158,1-ax,0);var pad=stick.gameObject.AddComponent<RawImage>();pad.texture=Resources.Load<Texture2D>("Orbit");pad.raycastTarget=false;pad.color=new Color(1,1,1,.58f);
+            Type(Rect(stick,"Stick",0,-154,158,42),"MOVE",19,white,TextAlignmentOptions.Center,true);
         }
     }
     public void Guide(string location,string objective,string verb){

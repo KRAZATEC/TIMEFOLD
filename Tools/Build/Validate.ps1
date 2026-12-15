@@ -15,7 +15,7 @@ $scenes=Get-ChildItem "$assets/Scenes/Rooms" -Filter *.unity
 if($scenes.Count -ne 4){$issues.Add('Expected four additive rooms')}
 foreach($room in $scenes){
     $data=Get-Content -LiteralPath $room.FullName -Raw
-    foreach($slot in "shell","collision","door","weight","fan","lamp","lightStrip","handle","focus","pivot","text"){
+    foreach($slot in "shell","collision","door","weight","fan","lamp","lightStrip","handle","focus","pivot","text","diffuse","reflection"){
         if($data -match "(?m)^\s+$slot\x3a \{fileID: 0\}"){$issues.Add("Null $slot in "+$room.Name)}
     }
     if($data -notmatch "m_Name: Reclaimed" -or $data -notmatch "m_Name: Operating"){$issues.Add("Missing era in "+$room.Name)}
@@ -33,8 +33,23 @@ foreach($item in $maps.Keys){
     }
 }
 $clips=Get-ChildItem "$assets/Animations" -Recurse -Filter *.anim
-if($clips.Count -lt 16){$issues.Add('Fewer than 16 initial clips')}
-$summary=[ordered]@{uniqueGuids=$meta.Count;runtimeAssemblies=$maps.Count;rooms=$scenes.Count;clips=$clips.Count;issues=$issues.ToArray()}
+if($clips.Count -lt 28 -or $clips.Count -gt 36){$issues.Add('Unexpected number of clips')}
+$controller=Get-Content -Raw "$assets/Animations/Resources/FieldSuit.controller"
+foreach($clip in $clips){
+    $id=(Select-String -LiteralPath ($clip.FullName+'.meta') -Pattern '^guid: (\w+)').Matches.Groups[1].Value
+    if(!$controller.Contains($id)){$issues.Add("Unbound clip "+$clip.Name)}
+}
+$lights=Get-ChildItem "$assets/Lighting" -Filter "R0*.asset"
+if($lights.Count -ne 16){$issues.Add('Expected eight diffuse and eight reflection maps')}
+foreach($file in $lights){
+    $dims=Select-String 'm_Width: (\d+)' -LiteralPath $file.FullName|Select-Object -First 1
+    if(!$dims -or [int]$dims.Matches.Groups[1].Value -gt 512){$issues.Add("Texture budget "+$file.Name)}
+}
+foreach($room in $scenes){
+    $data=Get-Content -Raw $room.FullName
+    if(($data -notmatch 'LODGroup:') -or ($data -notmatch 'm_Layer: 8') -or ($data -notmatch 'm_Layer: 9')){$issues.Add("LOD or support layer missing in "+$room.Name)}
+}
+$summary=[ordered]@{uniqueGuids=$meta.Count;runtimeAssemblies=$maps.Count;rooms=$scenes.Count;clips=$clips.Count;lightingTextures=$lights.Count;issues=$issues.ToArray()}
 $summary|ConvertTo-Json |Set-Content "$root/Docs/QA/Content.json"
 $summary|ConvertTo-Json
 if($issues.Count){throw "See Docs/QA/Content.json"}

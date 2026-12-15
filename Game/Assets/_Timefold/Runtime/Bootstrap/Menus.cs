@@ -61,7 +61,11 @@ public sealed partial class Session {
     void Return(){StartCoroutine(Load(false));}
     void Back(){if(inRun)Pause();else Title();}
     void Help(){
-        Dialog("Field guide","WASD or left stick to move. Hold Shift to run. Drag with right mouse or use the right stick to look. R recenters.\n\nE / South operates. Q / RB folds time on the rings. J / North opens records. H / West asks ORI. Esc / Menu pauses. On touch, drag low left to move and high right to look.",null,null,Back);
+        string live=options.swap?"Q / RB operates. E / South folds time.":"E / South operates. Q / RB folds time.";
+        string touch=options.left?"lower right to move and upper left to look.":"lower left to move and upper right to look.";
+        Dialog("Field guide","WASD or left stick to walk. Hold Shift to run. Drag with right mouse or use right stick to look. R recenters.\n\n"+live+" J / North opens records. H / West asks ORI. Esc / Menu pauses. Drag "+touch,"Swap Use and Shift",()=>{
+            options.swap=!options.swap;input.Layout(options.swap);options.Save();Help();
+        },Back);
     }
     void Journal(){
         Enter(ScreenMode.Log);
@@ -73,7 +77,7 @@ public sealed partial class Session {
     }
     void Settings(){
         Enter(ScreenMode.Dialog);ui.Panel("Settings");
-        void Choice(string text,Action change){ui.Item(text,()=>{change();options.Save();options.Apply();air.Limit(options.quality);ui.Large=options.large;Settings();},true);}
+        void Choice(string text,Action change){ui.Item(text,()=>{change();options.Save();options.Apply();budget.Select(options.quality,view);air.Limit(options.quality);ui.Large=options.large;ui.Reduced=options.reduced;Settings();},true);}
         string On(bool b)=>b?"On":"Off";
         Choice("Quality     /     "+new[]{"Mobile Low","Mobile Balanced","Desktop High"}[options.quality],()=>options.quality=(options.quality+1)%3);
         Choice("Look speed     /     "+options.sensitivity.ToString("0.0"),()=>options.sensitivity=options.sensitivity>=2?.5f:options.sensitivity+.5f);
@@ -122,5 +126,3 @@ public sealed partial class Session {
     }
 }
 }
-
-

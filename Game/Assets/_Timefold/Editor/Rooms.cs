@@ -37,6 +37,8 @@ public static partial class StationBuilder {
         sun.shadowBias=.025f;sun.shadowNormalBias=.27f;room.key=sun.transform;
         int r=index==2?3:index-3;
         for(int k=0;k<2;k++)room.wings[k]=BuildWing(room.transform,r,k);
+        for(int k=0;k<2;k++) BakeLight(room,r,k,Root+"Lighting");
+        room.wings[0].shell.SetActive(true);
         room.wings[1].shell.SetActive(false);
         room.wings[1].collision.SetActive(false);
     }
@@ -102,12 +104,6 @@ public static partial class StationBuilder {
                 for(int j=0;j<3;j++)Box(root,"Ink",s*(1.84f+j*2),.22f,1.92f,.09f,.74f,.09f);
             }
         }
-        Box(root,"Sea",0,-4.1f,8,110,.15f,110);
-        for(int i=0;i<34;i++){
-            float x=Rand(-44,44);
-            Part(root,"Stone",i%2==0?"Hull":"Salt",x,-4,Rand(22,48),Rand(4,14),Rand(4,16),Rand(6,16));
-        }
-        Part(root,"Lens","Sun",9,7,42,5,5,5);
         Box(root,wall,0,3,-10.7f,14,7,.9f);
         var greenery=new List<Transform>();
         void Plants(float x,float y,float z,float size){
@@ -125,7 +121,7 @@ public static partial class StationBuilder {
                 Box(root,"Ink",s*6.11f,2.56f,z,.15f,5.4f,.27f);
                 Box(root,metal,s*5.47f,5.23f,z,.47f,3.21f,.41f,-s*39);
                 Box(root,signal,s*5.38f,5.25f,z-.23f,.071f,2.4f,.058f,-s*39);
-                Box(root,wall,0,6.48f,z,13.35f,.44f,.53f);
+                if(s==1)Box(root,wall,0,6.48f,z,13.35f,.44f,.53f);
                 if(s==1)Box(root,"Ink",0,6.21f,z,11.5f,.13f,.17f);
                 if(!early){
                     Plants(s*5.7f,0,z,Rand(1,2.4f));
@@ -199,7 +195,7 @@ public static partial class StationBuilder {
         var rings=new List<Transform>();
         if(r==3){
             var core=Node(root,"Chronal bearing",0,4.31f,4.9f);
-            Part(core,"Lens","Snow",0,0,0,1.43f,1.43f,1.43f);
+            Part(core,"Lens","Kernel",0,0,0,1.43f,1.43f,1.43f);
             for(int i=0;i<4;i++){
                 var tr=Node(core,"Gimbal "+i);rings.Add(tr);
                 Loop(tr,i%2==0?metal:"Ivory",0,0,0,3+i*.63f);
@@ -227,7 +223,7 @@ public static partial class StationBuilder {
             Box(t,"Black",0,1.36f,-.32f,1.12f,.28f,.08f);
             var ctrl=w.controls[i]=new Control{pivot=t,command=cmds[i]};
             ctrl.text=Label(t,cmds[i].ToString(),0,1.36f,-.38f,.168f,1.1f);
-            ctrl.focus=Loop(t,"Snow",0,.91f,-.35f,.67f,false,"Wire");
+            ctrl.focus=Loop(t,"Charge",0,.91f,-.35f,.67f,false,"Wire");
             ctrl.handle=Node(t,"Contact",0,.91f,-.41f);
             Loop(ctrl.handle,i%2==0?"Sun":"Ice",0,0,0,.47f,false,"Gasket");
             Box(ctrl.handle,"Ink",0,0,0,.094f,.48f,.12f);
@@ -237,6 +233,17 @@ public static partial class StationBuilder {
             float opening=w.controls[2].pivot.localPosition.x-w.controls[1].pivot.localPosition.x-1.16f;
             if(opening<1.1f)throw new System.Exception("Core aisle below 1.1 m");
             Debug.Log("TF_CORE_CLEARANCE "+opening);
+        }
+        SceneDetail(root,w,r,early,greenery);
+        w.leaves=greenery.ToArray();
+        foreach(var fern in w.leaves){
+            var blades=fern.GetComponentsInChildren<MeshRenderer>();
+            if(blades.Length<4)continue;
+            var simple=new List<Renderer>();
+            for(int i=0;i<blades.Length;i+=2)simple.Add(blades[i]);
+            var levels=fern.gameObject.AddComponent<LODGroup>();
+            levels.SetLODs(new[]{new LOD(.2f,blades),new LOD(.023f,simple.ToArray())});
+            levels.RecalculateBounds();
         }
         return w;
     }

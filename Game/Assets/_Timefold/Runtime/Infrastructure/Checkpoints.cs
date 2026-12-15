@@ -7,16 +7,26 @@ using UnityEngine.SceneManagement;
 namespace Timefold {
 [Serializable] public sealed class Options:ISettings {
     public float sensitivity=1,master=.75f,score=.5f,ambient=.48f,effects=.7f;
-    public bool invert,large,left,reduced,mutedSpeech,haptic;
+    public bool invert,large,left,reduced,mutedSpeech,haptic,swap;
     public int quality=2;
     public static Options Load(){
-        try{if(PlayerPrefs.HasKey("display.1"))return JsonUtility.FromJson<Options>(PlayerPrefs.GetString("display.1"));}
+        try{
+            if(PlayerPrefs.HasKey("display.1")){
+                var o=new Options();
+                JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString("display.1"),o);
+                o.quality=Mathf.Clamp(o.quality,0,2);
+                o.sensitivity=Mathf.Clamp(o.sensitivity,.5f,2);
+                o.master=Mathf.Clamp01(o.master);o.score=Mathf.Clamp01(o.score);
+                o.ambient=Mathf.Clamp01(o.ambient);o.effects=Mathf.Clamp01(o.effects);
+                return o;
+            }
+        }
         catch(Exception e){Debug.LogWarning(e.Message);}
         return new Options{quality=Application.isMobilePlatform?0:2};
     }
     public void Save(){PlayerPrefs.SetString("display.1",JsonUtility.ToJson(this));PlayerPrefs.Save();}
     public void Apply(){
-        QualitySettings.SetQualityLevel(quality==2?1:0,true);
+
         QualitySettings.vSyncCount=0;
         QualitySettings.shadowDistance=quality==0?18:36;
         Application.targetFrameRate=quality==2?60:30;
@@ -38,8 +48,10 @@ public sealed class Checkpoints:ICheckpoint {
         if(!File.Exists(path))return false;
         try{
             var env=JsonUtility.FromJson<Envelope>(File.ReadAllText(path));
-            future=env.schema>1||env.content>1;
-            if(future||env.schema!=1||env.content!=1||string.IsNullOrEmpty(env.body)||Hash(env.body)!=env.hash)return false;
+            future=env.schema>2||env.content>1;
+            if(future||env.schema<1||env.content!=1||string.IsNullOrEmpty(env.body))return false;
+            // Schema 1 (0.1) signs only the payload. Schema 2 also authenticates the format and content IDs.
+            if(Hash(env.schema==1?env.body:"2/1/"+env.body)!=env.hash)return false;
             state=JsonUtility.FromJson<Snapshot>(env.body);
             return state.Valid && JsonUtility.ToJson(state)==env.body;
         }catch(Exception){return false;}
@@ -61,7 +73,7 @@ public sealed class Checkpoints:ICheckpoint {
             Decode(p+".bak",out _,out bool futureBak);
             if(future || futureBak){Error="Newer save protected. Progress is in memory only.";return false;}
             string body=JsonUtility.ToJson(s);
-            var env=new Envelope{schema=1,content=1,body=body,hash=Hash(body)};
+            var env=new Envelope{schema=2,content=1,body=body,hash=Hash("2/1/"+body)};
             using(var disk=new FileStream(p+".tmp",FileMode.Create,FileAccess.Write,FileShare.None)){
                 byte[] bytes=Encoding.UTF8.GetBytes(JsonUtility.ToJson(env));disk.Write(bytes,0,bytes.Length);disk.Flush(true);
             }

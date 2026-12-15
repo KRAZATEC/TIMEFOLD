@@ -13,6 +13,11 @@ namespace Timefold {
     public Control[] controls;
     public Transform[] rings, leaves;
     public Light lamp;
+    public MeshRenderer[] structure;
+    public Vector4[] placements;
+    public Color[] probes;
+    public Texture2D diffuse;
+    public ReflectionProbe reflection;
 }
 public class StationRoom:MonoBehaviour {
     public Wing[] wings=new Wing[2];
@@ -22,8 +27,45 @@ public class StationRoom:MonoBehaviour {
     public Transform key;
     Snapshot state;
     float time,slide,angle;
+    Vector3 departure;
     public const int Solid=1<<0|1<<8|1<<9;
     public static int Mask(Era era)=>1|(1<<(8+(int)era));
+    Vector3 sampled;
+    public bool LightingReady=>Active!=null && Active.diffuse && Active.reflection && Active.reflection.customBakedTexture &&
+        Active.probes.Length==15 && Active.placements.Length==Active.structure.Length &&
+        LightmapSettings.lightmaps.Length==1 && LightmapSettings.lightmaps[0].lightmapColor==Active.diffuse &&
+        RenderSettings.customReflectionTexture==Active.reflection.customBakedTexture;
+    void BindLighting(){
+        LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
+        LightmapSettings.lightmaps=new[]{new LightmapData{lightmapColor=Active.diffuse}};
+        for(int i=0;i<Active.structure.Length;i++){
+            var piece=Active.structure[i];
+            piece.lightmapIndex=0;piece.lightmapScaleOffset=Active.placements[i];
+        }
+        RenderSettings.defaultReflectionMode=UnityEngine.Rendering.DefaultReflectionMode.Custom;
+        RenderSettings.customReflectionTexture=Active.reflection.customBakedTexture;
+        RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Custom;
+        sampled=Vector3.positiveInfinity;
+        SampleProbe(new Vector3(0,1,-2));
+    }
+    void OnDisable(){
+        if(Active!=null && LightmapSettings.lightmaps.Length==1 && LightmapSettings.lightmaps[0].lightmapColor==Active.diffuse){
+            LightmapSettings.lightmaps=System.Array.Empty<LightmapData>();
+            RenderSettings.customReflectionTexture=null;
+        }
+    }
+    public void SampleProbe(Vector3 pos){
+        if((pos-sampled).sqrMagnitude<.018f)return;
+        sampled=pos;
+        float x=Mathf.Clamp(pos.x*.25f+1,0,2),z=Mathf.Clamp(pos.z*.25f+1.5f,0,4);
+        int col=Mathf.Min((int)x,1),row=Mathf.Min((int)z,3),i=row*3+col;
+        var p=Active.probes;
+        Color c=Color.Lerp(Color.Lerp(p[i],p[i+1],x-col),Color.Lerp(p[i+3],p[i+4],x-col),z-row);
+        if(state.CoreStabilized)c=Color.Lerp(c,new Color(.69f,.59f,.51f),.66f);
+        var fill=new UnityEngine.Rendering.SphericalHarmonicsL2();
+        fill.AddAmbientLight(c*1.42f+new Color(.12f,.13f,.16f));
+        RenderSettings.ambientProbe=fill;
+    }
     public void Apply(Snapshot s,bool snap){
         state=s;
         int k=(int)s.era; bool early=k==1;
@@ -33,6 +75,7 @@ public class StationRoom:MonoBehaviour {
             if(w.carrier){
                 w.carrier.gameObject.SetActive(i==1 || s.Parked);
                 if(snap)w.carrier.localPosition=Carrier(s);
+                if(i==k)departure=w.carrier.localPosition;
             }
             if(w.roots)w.roots.gameObject.SetActive(i==0 && s.Grown);
             if(w.flow)w.flow.gameObject.SetActive(s.FlowEnabled && s.IrrigationRoute==Route.Trellis);
@@ -47,10 +90,8 @@ public class StationRoom:MonoBehaviour {
         else moving=1.18f;
         Door();
         bool warm=early||s.CoreStabilized;
-        RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor=warm?new Color(.81f,.81f,.77f):new Color(.54f,.72f,.9f);
-        RenderSettings.ambientEquatorColor=warm?new Color(.61f,.56f,.48f):new Color(.38f,.5f,.64f);
-        RenderSettings.ambientGroundColor=new Color(.24f,.27f,.32f);
+        Shader.SetGlobalFloat("_AsterSun",warm?1:0);
+        BindLighting();
         RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Exponential;
         RenderSettings.fogDensity=warm?.012f:.022f;
         RenderSettings.fogColor=warm?new Color(.95f,.77f,.58f):new Color(.41f,.67f,.79f);
@@ -58,11 +99,9 @@ public class StationRoom:MonoBehaviour {
         light.color=warm?new Color(1,.81f,.61f):new Color(.7f,.87f,1);
         light.intensity=warm?2.06f:1.69f;
         light.shadowStrength=.63f;
-        var fill=new UnityEngine.Rendering.SphericalHarmonicsL2();
-        fill.AddAmbientLight(warm?new Color(.48f,.48f,.51f):new Color(.36f,.44f,.56f));
-        RenderSettings.ambientProbe=fill;
+
         Active.lamp.transform.localPosition=new Vector3(1.3f,3.65f,-3.74f);
-        Active.lamp.range=9;Active.lamp.intensity=5;
+        Active.lamp.range=12;Active.lamp.intensity=7;
         Active.lamp.color=warm?new Color(1,.86f,.7f):new Color(.67f,.88f,1);
         key.rotation=Quaternion.Euler(warm?43:54,warm?128:-130,0);
         Physics.SyncTransforms();
@@ -96,10 +135,11 @@ public class StationRoom:MonoBehaviour {
     public void Animate(float dt,bool reduced){
         time+=dt; moving=Mathf.Max(0,moving-dt);
         slide=Mathf.MoveTowards(slide,Open?1:0,dt*.84f); Door();
-        if(Active.carrier)Active.carrier.localPosition=Vector3.Lerp(Active.carrier.localPosition,Carrier(state),1-Mathf.Exp(-dt*6));
+        if(Active.carrier)Active.carrier.localPosition=Vector3.Lerp(departure,Carrier(state),Mathf.SmoothStep(0,1,1-moving/1.18f));
         foreach(var c in Active.controls)c.handle.localRotation=Quaternion.RotateTowards(c.handle.localRotation,Quaternion.Euler(0,0,Turn(c.command,state)),dt*190);
         if(Active.flow)Active.flow.localScale=new Vector3(1,1,.94f+.06f*Mathf.Sin(time*8));
-        if(reduced)return;
+        if(reduced){if(state.CoreStabilized)foreach(var ring in Active.rings)ring.localRotation=Quaternion.identity;return;}
+        Shader.SetGlobalFloat("_AsterWind",time);
         Active.fan.Rotate(0,0,dt*(state.era==Era.Earlier?65:9));
         for(int i=0;i<Active.leaves.Length;i++)Active.leaves[i].localRotation=Quaternion.Euler(0,0,Mathf.Sin(time+i)*4);
         angle+=dt*30;
@@ -111,4 +151,3 @@ public class StationRoom:MonoBehaviour {
     }
 }
 }
-

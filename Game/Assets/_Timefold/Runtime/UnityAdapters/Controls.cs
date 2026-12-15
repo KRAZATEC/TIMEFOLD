@@ -7,7 +7,7 @@ public sealed class Controls:IControls,IDisposable {
     readonly InputAction walk,look,use,shift,journal,hint,run,home,pause,back;
     public bool tapUse,tapShift,tapHint,tapJournal,tapPause;
     public Vector2 stick,drag;
-    int stickId=-1,dragId=-1; Vector2 origin;
+    int stickId=-1,dragId=-1;
     public bool Touch=>Application.isMobilePlatform || Touchscreen.current!=null;
     public bool Pad=>Gamepad.current!=null && (Keyboard.current==null||Gamepad.current.lastUpdateTime>Keyboard.current.lastUpdateTime);
     public bool Use=>use.WasPressedThisFrame()||tapUse;
@@ -38,25 +38,32 @@ public sealed class Controls:IControls,IDisposable {
         back.AddBinding("<Gamepad>/start");back.AddBinding("<Keyboard>/j");
         Gameplay(false);
     }
-    public void ReadTouch(bool left){
-        drag=Vector2.zero;
-        if(Touchscreen.current==null)return;
-        foreach(var t in Touchscreen.current.touches){
+    public void Layout(bool swap){
+        use.ApplyBindingOverride(0,swap?"<Keyboard>/q":"<Keyboard>/e");
+        shift.ApplyBindingOverride(0,swap?"<Keyboard>/e":"<Keyboard>/q");
+        use.ApplyBindingOverride(1,swap?"<Gamepad>/rightShoulder":"<Gamepad>/buttonSouth");
+        shift.ApplyBindingOverride(1,swap?"<Gamepad>/buttonSouth":"<Gamepad>/rightShoulder");
+    }
+    public void ReadTouch(bool left)=>ReadTouch(left,new Vector2(Mathf.Max(1,Screen.width),Mathf.Max(1,Screen.height)));
+    public void ReadTouch(bool left,Vector2 size){
+        drag=stick=Vector2.zero;
+        var screen=Touchscreen.current;
+        bool held=false,looking=false;
+        if(screen!=null)foreach(var t in screen.touches){
+            if(!t.press.isPressed)continue;
             int id=t.touchId.ReadValue();
-            var pos=t.position.ReadValue();
-            if(!t.press.isPressed){
-                if(id==stickId){stickId=-1;stick=Vector2.zero;}
-                if(id==dragId)dragId=-1;
-                continue;
+            var start=t.startPosition.ReadValue();
+            float x=start.x/size.x,y=start.y/size.y;
+            if(left)x=1-x;
+            if(x<.44f && y<.6f && (stickId<0||stickId==id)){
+                stickId=id;held=true;
+                stick=Vector2.ClampMagnitude((t.position.ReadValue()-start)/(size.y*.118f),1);
+            }else if(x>.44f && y>.35f && y<.8f && (dragId<0||dragId==id)){
+                dragId=id;looking=true;drag=t.delta.ReadValue();
             }
-            if(t.press.wasPressedThisFrame){
-                float x=pos.x/Screen.width,y=pos.y/Screen.height;if(left)x=1-x;
-                if(x<.44f && y<.6f && stickId<0){stickId=id;origin=pos;}
-                if(x>.44f && y>.35f && y<.8f && dragId<0)dragId=id;
-            }
-            if(id==stickId)stick=Vector2.ClampMagnitude((pos-origin)/(Screen.height*.118f),1);
-            if(id==dragId)drag=t.delta.ReadValue();
         }
+        if(!held)stickId=-1;
+        if(!looking)dragId=-1;
     }
     public void Clear(){tapUse=tapShift=tapPause=tapJournal=tapHint=false;}
     public void Gameplay(bool value){
