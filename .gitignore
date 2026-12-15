@@ -25,3 +25,4 @@ Scratch/
 **/bin/
 **/obj/
 Game/Assets/Resources/PerformanceTestRun*.json*
+Game/.utmp/

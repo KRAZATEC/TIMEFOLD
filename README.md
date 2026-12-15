@@ -1,6 +1,18 @@
 # TIMEFOLD
 An offline third-person puzzle adventure set in Aster Research Station. Mira and ORI visit the same four rooms twenty years apart. Progress is local. There is no account, timer, combat, or server requirement.
 
+## Local artifacts · 15 December 2026
+
+| Output | Status |
+|---|---|
+| Builds/TIMEFOLD-Windows-x64.zip | Playable local Windows build. A dedicated QA build completed the game and replay. |
+| Builds/Android/TIMEFOLD.apk | ARM64 development APK. Signature and alignment checked, device execution pending. |
+| Builds/TIMEFOLD-Walkthrough.avi | Silent recorded walkthrough. Contains all puzzle solutions. |
+| Builds/TIMEFOLD-Source.zip | Project, editable assets, scripts and QA records. No caches or build outputs. |
+| Builds/Manifest.json | Sizes and SHA-256 hashes of local artifacts. |
+
+The source archive contains the project and documentation. The other downloads are separate. See [progress](Docs/Progress.md) and [inventory](Docs/Inventory.md) for remaining production gates.
+
 ## Play on Windows
 Extract the complete **Builds/TIMEFOLD-Windows-x64.zip** into a folder. Open **TIMEFOLD.exe** beside TIMEFOLD_Data. In this workspace the unpacked executable is at Builds/Windows/TIMEFOLD.exe. Choose New game and walk toward the illuminated floor rings. Use the round stations, and return to your own time before crossing an opened route.
 
@@ -48,3 +60,4 @@ Hosted ORI and the browser preview are deferred. Hints use three authored steps 
 
 ## Evidence
 [Progress and known gaps](Docs/Progress.md) · [Environment](Docs/EnvironmentReport.md) · [Design](Docs/Reference/Timefold-Game-Blueprint.md) · [Assets](Licenses/AssetRegister.csv) · [Budgets](Docs/PerformanceBudgets.md) · [QA](Docs/QA)
+

@@ -28,3 +28,10 @@ Private first playable. The four-room game has a validated Windows progression p
 ## Next gates
 Check the build record for current Android packaging status. Prioritize touch, gamepad and interruption tests on real hardware, then review movement/contact quality and both lighting states against the art bible. Do not count the hidden QA run as a GPU benchmark or the synthetic route as a first-player time.
 
+
+## Final local build check · 15 December 2026
+- Windows x64 BUILT. The separate native QA route finished again with the revised motion and lighting. See [recording log](QA/Recording.txt), camera captures 00 through 12 and Builds/TIMEFOLD-Walkthrough.avi. The first successful normal build launched locally. See [the build notes](QA/WindowsBuild.md).
+- Android ARM64 BUILT. [Package inspection](QA/AndroidPackage.txt) passed signature and alignment checks with metadata warnings. No connected phone. Installation and play remain unverified.
+- Edit Mode 5/5 and Play Mode 2/2 passed. Content audit found no issues in its implemented checks across 118 unique GUIDs, six runtime assemblies, 21 authored clips and four room scenes. These checks do not certify the complete asset targets.
+- [Inventory](Inventory.md) maps all 72 asset sets and 50 tasks to review locations or remaining work. Source and playback archives are in Builds. See Builds/Manifest.json for local artifact hashes.
+- Both native builds are private playtests. No public release. Unity Hub may show Android as the current target after packaging. Select Windows for desktop development.
