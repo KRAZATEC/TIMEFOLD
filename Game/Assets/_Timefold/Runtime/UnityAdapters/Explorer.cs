@@ -67,6 +67,8 @@ public sealed class Explorer:MonoBehaviour {
         if(!cc)cc=GetComponent<CharacterController>();
         cc.enabled=false;transform.position=position;transform.rotation=Quaternion.identity;cc.enabled=true;
         velocity=Vector3.zero;vertical=yaw=0;pitch=16;
+        boom=4.15f; contact=null;actual=cooldown=stillTime=peak=0;
+        if(rig)rig.Play("Stride",0,0);
     }
     public void Aim(Transform t,float dt){
         Vector3 delta=t.position-transform.position;delta.y=0;
@@ -123,15 +125,21 @@ public sealed class Explorer:MonoBehaviour {
             elbows[i].localRotation=Quaternion.Euler(-14-pace*17-(shift?61:6)*reach,0,0);
         }
     }
+    float boom=4.15f;
     public void CameraStep(Camera cam,Vector2 look,float dt,bool recenter){
         yaw+=look.x; pitch=Mathf.Clamp(pitch-look.y,4,43);
-        if(recenter)yaw=Mathf.LerpAngle(yaw,0,1-Mathf.Exp(-dt*7));
+        if(recenter){
+            float k=1-Mathf.Exp(-dt*8);
+            yaw=Mathf.LerpAngle(yaw,0,k);pitch=Mathf.Lerp(pitch,16,k);
+        }
         var q=Quaternion.Euler(pitch,yaw,0);
         var pivot=transform.position+Vector3.up*1.32f;
         var back=q*Vector3.back;
         float distance=4.15f;
         if(Physics.SphereCast(pivot,.19f,back,out var hit,distance,StationRoom.Solid,QueryTriggerInteraction.Ignore))distance=Mathf.Max(.24f,hit.distance-.08f);
-        cam.transform.SetPositionAndRotation(pivot+back*distance,q);
+        // Retract immediately. Ease out after obstructions so the camera cannot jump past Mira.
+        boom=distance<=boom || dt<=0?distance:Mathf.Lerp(boom,distance,1-Mathf.Exp(-dt*8));
+        cam.transform.SetPositionAndRotation(pivot+back*boom,q);
     }
 }
 }

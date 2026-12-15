@@ -1,31 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 18:00:29Z" end-time="2026-12-14 18:00:40Z" duration="11.0947575">
-  <test-suite type="TestSuite" id="1009" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-14 18:00:29Z" end-time="2026-12-14 18:00:40Z" duration="11.094758" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:47Z" duration="13.6477686">
+  <test-suite type="TestSuite" id="1010" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:47Z" duration="13.647769" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1005" name="Timefold.PlayMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.PlayMode.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-14 18:00:29Z" end-time="2026-12-14 18:00:40Z" duration="11.068005" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1006" name="Timefold.PlayMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.PlayMode.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:47Z" duration="13.627428" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="17096" />
+        <property name="_PID" value="26048" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestFixture" id="1001" name="ProbeTest" fullname="ProbeTest" classname="ProbeTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 18:00:29Z" end-time="2026-12-14 18:00:30Z" duration="0.801772" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestFixture" id="1001" name="ProbeTest" fullname="ProbeTest" classname="ProbeTest" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:34Z" duration="0.703831" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-case id="1002" name="SpecimenRuns" fullname="ProbeTest.SpecimenRuns" methodname="SpecimenRuns" classname="ProbeTest" runstate="Runnable" seed="1875499873" result="Passed" start-time="2026-12-14 18:00:29Z" end-time="2026-12-14 18:00:30Z" duration="0.755921" asserts="0">
+        <test-case id="1002" name="SpecimenRuns" fullname="ProbeTest.SpecimenRuns" methodname="SpecimenRuns" classname="ProbeTest" runstate="Runnable" seed="240810082" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:34Z" duration="0.672948" asserts="0">
           <properties>
             <property name="_JOINTYPE" value="UnityCombinatorial" />
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
-          <output><![CDATA[TF_PROBE started frame 32 components=True
+          <output><![CDATA[TF_PROBE started frame 132 components=True
 ]]></output>
         </test-case>
       </test-suite>
-      <test-suite type="TestFixture" id="1003" name="StationTests" fullname="StationTests" classname="StationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 18:00:30Z" end-time="2026-12-14 18:00:40Z" duration="10.259538" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestFixture" id="1003" name="StationTests" fullname="StationTests" classname="StationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:47Z" duration="12.918669" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-case id="1004" name="SessionAndRollback" fullname="StationTests.SessionAndRollback" methodname="SessionAndRollback" classname="StationTests" runstate="Runnable" seed="1165397358" result="Passed" start-time="2026-12-14 18:00:30Z" end-time="2026-12-14 18:00:40Z" duration="10.247309" asserts="0">
+        <test-case id="1004" name="InputMapsAndHandedness" fullname="StationTests.InputMapsAndHandedness" methodname="InputMapsAndHandedness" classname="StationTests" runstate="Runnable" seed="168067413" result="Passed" start-time="2026-12-15 11:33:34Z" end-time="2026-12-15 11:33:35Z" duration="0.418712" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="SessionAndRollback" fullname="StationTests.SessionAndRollback" methodname="SessionAndRollback" classname="StationTests" runstate="Runnable" seed="1310992672" result="Passed" start-time="2026-12-15 11:33:35Z" end-time="2026-12-15 11:33:47Z" duration="12.495188" asserts="0">
           <properties>
             <property name="_JOINTYPE" value="UnityCombinatorial" />
             <property name="retryIteration" value="0" />

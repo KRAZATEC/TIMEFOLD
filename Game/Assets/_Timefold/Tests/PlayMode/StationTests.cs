@@ -22,8 +22,13 @@ public class StationTests {
         yield return s.StartCoroutine((IEnumerator)typeof(Session).GetMethod("Shift",Hidden).Invoke(s,null));
     }
     [UnityTest] public IEnumerator InputMapsAndHandedness(){
+        var original=InputSystem.settings;
+        var temporary=Object.Instantiate(original);
+        temporary.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        temporary.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings=temporary;
         var gamepad=InputSystem.AddDevice<Gamepad>();
-        var screen=InputSystem.AddDevice<Touchscreen>();
+        var screen=InputSystem.AddDevice<Touchscreen>();InputSystem.EnableDevice(screen);
         using(var control=new Controls()){
             try{
                 control.Gameplay(true);
@@ -40,15 +45,18 @@ public class StationTests {
                 for(int hand=0;hand<2;hand++){
                     var size=hand==0?new Vector2(2400,1080):new Vector2(1440,1080);
                     var start=new Vector2(size.x*(hand==1?.82f:.18f),size.y*.22f);
-                    void Touch(UnityEngine.InputSystem.TouchPhase phase,Vector2 pos)=>InputSystem.QueueStateEvent(screen,new TouchState{
-                        touchId=hand+1,phase=phase,position=pos});
-                    Touch(UnityEngine.InputSystem.TouchPhase.Began,start);yield return null;control.ReadTouch(hand==1,size);
-                    Touch(UnityEngine.InputSystem.TouchPhase.Moved,start+Vector2.up*size.y*.2f);yield return null;control.ReadTouch(hand==1,size);
+                    void Touch(UnityEngine.InputSystem.TouchPhase phase,Vector2 pos){InputSystem.QueueStateEvent(screen,new TouchState{
+                        touchId=hand+1,phase=phase,position=pos,pressure=1});InputSystem.Update();}
+                    Touch(UnityEngine.InputSystem.TouchPhase.Began,start);control.ReadTouch(hand==1,size);
+                    Touch(UnityEngine.InputSystem.TouchPhase.Moved,start+Vector2.up*size.y*.2f);control.ReadTouch(hand==1,size);
                     Assert.Greater(control.Motion.y,.95f,$"hand={hand} current={Touchscreen.current==screen} pressed={screen.primaryTouch.press.isPressed} start={screen.primaryTouch.startPosition.ReadValue()} pos={screen.primaryTouch.position.ReadValue()}");
-                    Touch(UnityEngine.InputSystem.TouchPhase.Ended,start);yield return null;control.ReadTouch(hand==1,size);
+                    Touch(UnityEngine.InputSystem.TouchPhase.Ended,start);control.ReadTouch(hand==1,size);
                     Assert.AreEqual(Vector2.zero,control.Motion);
                 }
-            }finally{InputSystem.RemoveDevice(gamepad);InputSystem.RemoveDevice(screen);}
+            }finally{
+                InputSystem.RemoveDevice(gamepad);InputSystem.RemoveDevice(screen);
+                InputSystem.settings=original;Object.Destroy(temporary);
+            }
         }
     }
     void Lighting(Era era){

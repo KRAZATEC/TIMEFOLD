@@ -50,6 +50,8 @@ public sealed partial class Session:MonoBehaviour {
         if(!UnityEngine.Application.CanStreamedLevelBeLoaded(name)){
             inRun=false;Dialog("Room unavailable","The scene is missing from this build.","Retry",()=>StartCoroutine(Load(playing)),Title);yield break;
         }
+        // Release all old room references before collecting its embedded art.
+        Room=null;Focus=null;lastControl=null;air=null;
         yield return loader.Open(name);
         var scene=SceneManager.GetSceneByName(name);
         foreach(var root in scene.GetRootGameObjects())if(root.TryGetComponent(out StationRoom rr)){Room=rr;break;}
@@ -207,14 +209,21 @@ public sealed partial class Session:MonoBehaviour {
         drone.Advance(dt,options.reduced,beat,Focus!=null);
         beat=Mathf.Max(0,beat-dt);
         var p=mira.transform.position+Vector3.up*1.55f;
-        Vector3 offset=Quaternion.Euler(0,mira.yaw,0)*new Vector3(1.09f,.14f+(options.reduced?0:Mathf.Sin(Time.time*2.7f)*.123f+beat*.33f),.4f);
+        Vector3 offset=Quaternion.Euler(0,mira.yaw,0)*new Vector3(S.room==RoomId.ChronalCore?1.46f:1.09f,(S.room==RoomId.ChronalCore?.49f:.14f)+(options.reduced?0:Mathf.Sin(Time.time*2.7f)*.123f+beat*.33f),.4f);
+        // Preserve line of sight to the selected console even when the camera turns.
+        if(Focus!=null){
+            var label=view.WorldToViewportPoint(Focus.text.transform.position);
+            var projected=view.WorldToViewportPoint(p+offset);
+            if(label.z>0 && Mathf.Abs(projected.x-label.x)<.127f && Mathf.Abs(projected.y-label.y)<.13f)
+                offset+=Vector3.up*.44f;
+        }
         if(Physics.SphereCast(p,.22f,offset.normalized,out var hit,offset.magnitude,StationRoom.Solid))offset=offset.normalized*Mathf.Max(.37f,hit.distance-.05f);
         ori.position=Vector3.Lerp(ori.position,p+offset,1-Mathf.Exp(-dt*6));
         Vector3 aim=(Focus==null||beat>0?p:Focus.handle.position)-ori.position;
         if(aim.sqrMagnitude>.01f)ori.rotation=Quaternion.Slerp(ori.rotation,Quaternion.LookRotation(aim),dt*5);
     }
     IEnumerator Close(){
-        Enter(ScreenMode.Ending);ui.Say("Final log recovered. The coast is clear.",16);
+        Enter(ScreenMode.Ending);ui.Finale(input.Touch,input.Pad,options.swap,Finish);ui.Say("Final log recovered. The coast is clear.",6);
         var start=view.transform.position;var rot=view.transform.rotation;
         for(float t=0;t<16 && Mode==ScreenMode.Ending;t+=Time.deltaTime){
             float u=Mathf.SmoothStep(0,1,t/16);

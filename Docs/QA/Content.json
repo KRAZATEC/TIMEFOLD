@@ -1,7 +1,8 @@
 {
-  "uniqueGuids": 118,
+  "uniqueGuids": 193,
   "runtimeAssemblies": 6,
   "rooms": 4,
-  "clips": 21,
+  "clips": 31,
+  "lightingTextures": 16,
   "issues": []
 }

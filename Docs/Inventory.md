@@ -6,44 +6,44 @@ The supplied plans are unchanged. These are review locations for the current imp
 
 | ID | Requested set | Review location under Game/Assets/_Timefold |
 |---|---|---|
-| ENV-001 | Structural wall and column kit | Editor/Rooms.cs |
-| ENV-002 | Floors ramps stairs and thresholds | Editor/Rooms.cs |
-| ENV-003 | Door frame and window kit | Editor/Rooms.cs |
-| ENV-004 | Railings grilles and safety barriers | Editor/Rooms.cs |
-| ENV-005 | Pipes cables vents and conduits | Editor/Rooms.cs |
-| ENV-006 | Station signage and wayfinding | Editor/Rooms.cs |
-| ENV-007 | Damage rust dust and water-mark decals | No dedicated deliverable |
-| ENV-008 | Ruined-era debris kit | Editor/Rooms.cs |
-| ENV-009 | Plants moss and hanging vine kit | Editor/Rooms.cs |
-| ENV-010 | Glass inspection surfaces and broken panels | No dedicated deliverable |
-| R01-001 | Archive shutter and latch assembly | Editor/Rooms.cs |
-| R01-002 | Archive reception desk terminal and records | Editor/Rooms.cs |
-| R01-003 | Time-device discovery dock | No dedicated deliverable |
-| R02-001 | Maintenance lift and present bridge | Editor/Rooms.cs |
-| R02-002 | Lift brake lever and indicator | Editor/Rooms.cs |
-| R02-003 | Lift motor counterweight and cable assembly | Editor/Rooms.cs |
-| R03-001 | Botanical irrigation routing apparatus | Editor/Rooms.cs |
-| R03-002 | Authored mature root bridge | Editor/Rooms.cs |
-| R03-003 | Botanical benches seed trays and specimen cases | No dedicated deliverable |
-| R04-001 | Chronal core central assembly | Editor/Rooms.cs |
-| R04-002 | Power cooling and phase calibration controls | Editor/Rooms.cs |
-| R04-003 | Ending reveal and exit assembly | Editor/Rooms.cs |
-| PROP-001 | Safe time-anchor landmark | Editor/Rooms.cs |
-| CHAR-001 | Player explorer body outfit and backpack | Editor/Forms.cs and Prefabs |
-| CHAR-002 | Player humanoid skeleton and interaction sockets | Editor/Forms.cs and Prefabs |
-| CHAR-003 | Caretaker companion drone | Editor/Forms.cs and Prefabs |
-| CHAR-004 | Drone antenna lens and hover rig | Editor/Forms.cs and Prefabs |
-| CHAR-005 | Player time device | Editor/Forms.cs and Prefabs |
+| ENV-001 | Structural wall and column kit | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-002 | Floors ramps stairs and thresholds | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-003 | Door frame and window kit | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-004 | Railings grilles and safety barriers | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-005 | Pipes cables vents and conduits | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-006 | Station signage and wayfinding | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-007 | Damage rust dust and water-mark decals | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-008 | Ruined-era debris kit | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-009 | Plants moss and hanging vine kit | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| ENV-010 | Glass inspection surfaces and broken panels | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R01-001 | Archive shutter and latch assembly | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R01-002 | Archive reception desk terminal and records | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R01-003 | Time-device discovery dock | Excluded from this route. See QA/v100/Production.md |
+| R02-001 | Maintenance lift and present bridge | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R02-002 | Lift brake lever and indicator | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R02-003 | Lift motor counterweight and cable assembly | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R03-001 | Botanical irrigation routing apparatus | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R03-002 | Authored mature root bridge | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R03-003 | Botanical benches seed trays and specimen cases | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R04-001 | Chronal core central assembly | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R04-002 | Power cooling and phase calibration controls | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| R04-003 | Ending reveal and exit assembly | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| PROP-001 | Safe time-anchor landmark | Editor/Rooms.cs, Dressing.cs and Finish.cs |
+| CHAR-001 | Player explorer body outfit and backpack | Editor/Forms.cs, Finish.cs and Prefabs |
+| CHAR-002 | Player humanoid skeleton and interaction sockets | Editor/Forms.cs, Finish.cs and Prefabs |
+| CHAR-003 | Caretaker companion drone | Editor/Forms.cs, Finish.cs and Prefabs |
+| CHAR-004 | Drone antenna lens and hover rig | Editor/Forms.cs, Finish.cs and Prefabs |
+| CHAR-005 | Player time device | Editor/Forms.cs, Finish.cs and Prefabs |
 | ANIM-P01 | Player idle | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P02 | Player locomotion | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P03 | Player start and stop | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P04 | Player planted turns | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P05 | Player mechanism interactions | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P06 | Player time-device action | Animations/Resources and Editor/MotionLibrary.cs |
-| ANIM-P07 | Player object handling | No dedicated deliverable |
-| ANIM-P08 | Player short traversal | No dedicated deliverable |
+| ANIM-P07 | Player object handling | Excluded from this route. See QA/v100/Production.md |
+| ANIM-P08 | Player short traversal | Animations/Resources and Editor/MotionLibrary.cs |
 | ANIM-P09 | Player story reactions | Animations/Resources and Editor/MotionLibrary.cs |
-| ANIM-D01 | Companion drone expression and movement set | Runtime/Bootstrap/Session.cs |
+| ANIM-D01 | Companion drone expression and movement set | Runtime/Bootstrap/Session.cs and UnityAdapters/DroneMotion.cs |
 | ANIM-M01 | Archive shutter and latch motion | Runtime/UnityAdapters/StationRoom.cs |
 | ANIM-M02 | Maintenance lift brake and machinery motion | Runtime/UnityAdapters/StationRoom.cs |
 | ANIM-M03 | Irrigation valves pump and indicators | Runtime/UnityAdapters/StationRoom.cs |
@@ -53,28 +53,28 @@ The supplied plans are unchanged. These are review locations for the current imp
 | VFX-001 | Portable time-wave transition | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
 | VFX-002 | Era arrival and settling detail | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
 | VFX-003 | Selection ready unavailable and completion feedback | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
-| VFX-004 | Electrical sparks mechanical dust and power pulses | No dedicated deliverable |
+| VFX-004 | Electrical sparks mechanical dust and power pulses | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
 | VFX-005 | Water flow and steam presentation | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
 | VFX-006 | Dust motes leaf drift and environmental wisps | Runtime/UnityAdapters/Airborne.cs and StationRoom.cs |
-| SHD-001 | Shared PBR and trim-sheet material family | Art/Materials |
-| SHD-002 | Time-wave sweep and device emission shader | No dedicated deliverable |
-| SHD-003 | Readable interaction highlight shader | No dedicated deliverable |
-| SHD-004 | Vegetation and simplified glass shaders | No dedicated deliverable |
+| SHD-001 | Shared PBR and trim-sheet material family | Art/Materials, Editor/Finish.cs and Shaders |
+| SHD-002 | Time-wave sweep and device emission shader | Art/Materials, Editor/Finish.cs and Shaders |
+| SHD-003 | Readable interaction highlight shader | Art/Materials, Editor/Finish.cs and Shaders |
+| SHD-004 | Vegetation and simplified glass shaders | Art/Materials, Editor/Finish.cs and Shaders |
 | UI-001 | Input action objective era and settings icons | Runtime/Presentation/Overlay.cs |
 | UI-002 | Gameplay HUD and touch controls | Runtime/Presentation/Overlay.cs |
 | UI-003 | Journal inspection and hint panels | Runtime/Presentation/Overlay.cs |
 | UI-004 | Focus panels objective journal loading and save motions | Runtime/Presentation/Overlay.cs |
 | UI-005 | Typography contrast captions and input-prompt styles | Runtime/Presentation/Overlay.cs |
-| LGT-001 | Room-era lighting profiles | Lighting/Optics.asset and StationRoom.cs |
-| LGT-002 | Room-era static bake bundles | No dedicated deliverable |
-| LGT-003 | Room-era reflection and probe configuration | No dedicated deliverable |
-| AUD-001 | Exploration discovery and finale music stems | Runtime/Presentation/Soundscape.cs |
-| AUD-002 | Room-era ambient beds | Runtime/Presentation/Soundscape.cs |
-| AUD-003 | Footsteps on metal stone vegetation and shallow water | Runtime/Presentation/Soundscape.cs |
-| AUD-004 | Shutter lift irrigation and core mechanism sounds | Runtime/Presentation/Soundscape.cs |
-| AUD-005 | Player gear cloth handling and traversal sounds | No dedicated deliverable |
-| AUD-006 | Focus accept reject journal objective and save cues | Runtime/Presentation/Soundscape.cs |
-| AUD-007 | Time device anticipation commit reveal and rejection | Runtime/Presentation/Soundscape.cs |
+| LGT-001 | Room-era lighting profiles | Lighting, Editor/Lighting.cs and StationRoom.cs |
+| LGT-002 | Room-era static bake bundles | Lighting, Editor/Lighting.cs and StationRoom.cs |
+| LGT-003 | Room-era reflection and probe configuration | Lighting, Editor/Lighting.cs and StationRoom.cs |
+| AUD-001 | Exploration discovery and finale music stems | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-002 | Room-era ambient beds | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-003 | Footsteps on metal stone vegetation and shallow water | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-004 | Shutter lift irrigation and core mechanism sounds | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-005 | Player gear cloth handling and traversal sounds | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-006 | Focus accept reject journal objective and save cues | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
+| AUD-007 | Time device anticipation commit reveal and rejection | Runtime/Presentation/Soundscape.cs and Audio/Resources/Aster.mixer |
 | DIA-001 | Authored caretaker dialogue and hint cue pack | Runtime/Bootstrap/Menus.cs and Session.cs |
 | HAP-001 | Interaction mechanism and time-device haptic patterns | Runtime/Bootstrap/Session.cs |
 | BRAND-001 | Title mark splash and loading illustrations | Runtime/Presentation/Overlay.cs |
@@ -100,17 +100,17 @@ The supplied plans are unchanged. These are review locations for the current imp
 | G14.2 | Build and prove era lighting-snapshot, lightmap and probe-bake exporter | ArtAndMotionBible, Content.json and Craft |
 | G07.2 | Coordinate shift loading, commit timing, input locks, and cancellation | Shift and PlayMode |
 | G07 | Accept the integrated safe-anchor era transition | Shift and PlayMode |
-| G08 | Implement R01/P01 Service Shutter from entry to saved completion | Session and WindowsTraversal.txt |
+| G08 | Implement R01/P01 Service Shutter from entry to saved completion | Session and v100/Route.txt |
 | G09 | Implement checkpoints, room-entry snapshots, continue and unsolved-puzzle reset | Checkpoints and EditMode |
 | G09.1 | Test atomic saves, schema migration, corrupt-file recovery and app lifecycle | Checkpoints and EditMode |
-| G10 | Implement R02/P02 Parked Lift and brake puzzle | Session and WindowsTraversal.txt |
-| G10.1 | Validate lift motion, docking, player contact and recovery cases | Session and WindowsTraversal.txt |
-| G11 | Implement R03/P03 irrigation and authored living-bridge puzzle | Session and WindowsTraversal.txt |
-| G11.1 | Validate bridge growth presentation, collider handoff and safe landing | Session and WindowsTraversal.txt |
+| G10 | Implement R02/P02 Parked Lift and brake puzzle | Session and v100/Route.txt |
+| G10.1 | Validate lift motion, docking, player contact and recovery cases | Session and v100/Route.txt |
+| G11 | Implement R03/P03 irrigation and authored living-bridge puzzle | Session and v100/Route.txt |
+| G11.1 | Validate bridge growth presentation, collider handoff and safe landing | Session and v100/Route.txt |
 | G12 | Implement inspection UI, journal navigation and clue definitions | Station, Menus and EditMode |
 | G12.1 | Auto-record essential calibration clues and validate knowledge progression | Station, Menus and EditMode |
 | G12.2 | Ship deterministic ORI reactions and the three-level authored hint ladder | Station, Menus and EditMode |
-| G13 | Implement R04/P04 calibration, complete ending and replay flow | Session and WindowsTraversal.txt |
+| G13 | Implement R04/P04 calibration, complete ending and replay flow | Session and v100/Route.txt |
 | G14.3 | Define graphics tiers and establish the benchmark-room profiler capture | ArtAndMotionBible, Content.json and Craft |
 | G15 | Integrate player rig, locomotion blend tree and action animation states | MotionLibrary and Explorer |
 | G15.1 | Align root-motion interactions, hand IK and bounded foot placement | MotionLibrary and Explorer |

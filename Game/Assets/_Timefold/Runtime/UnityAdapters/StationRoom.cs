@@ -20,6 +20,15 @@ namespace Timefold {
     public ReflectionProbe reflection;
 }
 public class StationRoom:MonoBehaviour {
+    void Awake(){
+#if !UNITY_EDITOR
+        // No CPU collision or subsequent deformation uses the combined visual meshes.
+        foreach(var filter in GetComponentsInChildren<MeshFilter>(true)){
+            var mesh=filter.sharedMesh;
+            if(mesh && mesh.isReadable && mesh.name.EndsWith(" sections",System.StringComparison.Ordinal))mesh.UploadMeshData(true);
+        }
+#endif
+    }
     public Wing[] wings=new Wing[2];
     public Wing Active {get;private set;}
     public bool Gap {get;private set;}

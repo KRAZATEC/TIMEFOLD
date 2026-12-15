@@ -1,0 +1,7 @@
+Windows x64 launch passed. Hidden process alive after D3D11 initialization and asset load. Verification process stopped by script. Frame rendering is checked in the separate camera-target QA build.
+Player SHA-256 
+67B1CD814F418738DF507E137148FF086678E9A7083B7023168AAD89D113C50F
+Initialize engine version: 6000.2.6f1 (cc51a95c0300)
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x4628)
+Unloading 3 unused Assets to reduce memory usage. Loaded Objects now: 2969.

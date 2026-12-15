@@ -23,7 +23,7 @@ public sealed class RouteRunner:MonoBehaviour {
         if(times.Count==0)return;
         var sorted=times.ToArray();System.Array.Sort(sorted);
         float Rank(float p)=>sorted[(int)((sorted.Length-1)*p)];
-        Debug.Log($"TF_PROFILE lap={laps} wall={Time.realtimeSinceStartupAsDouble-started:F1} n={sorted.Length} p50={Rank(.5f):F2} p95={Rank(.95f):F2} p99={Rank(.99f):F2} peakUnityMiB={peakAllocated/1048576} camera={live.width}x{live.height} tier={QualitySettings.GetQualityLevel()}");
+        Debug.Log($"TF_PROFILE lap={laps} wall={Time.realtimeSinceStartupAsDouble-started:F1} n={sorted.Length} p50={Rank(.5f):F2} p95={Rank(.95f):F2} p99={Rank(.99f):F2} peakUnityMiB={peakAllocated/1048576} liveMiB={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} camera={live.width}x{live.height} tier={QualitySettings.GetQualityLevel()}");
     }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create(){
@@ -36,12 +36,12 @@ public sealed class RouteRunner:MonoBehaviour {
     int frames;
     string filmDir;
     IEnumerator Start(){
-        root=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Docs","QA","v020"));
+        root=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Docs","QA","v100"));
         Directory.CreateDirectory(root);deadline=Time.realtimeSinceStartup+700;
         InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
         keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.onBeforeUpdate+=Press;
         while(!(game=FindFirstObjectByType<Session>())||game.Mode!=Session.ScreenMode.Title)yield return null;
-        filmDir=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Scratch","Frames020"));
+        filmDir=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Scratch","Frames100"));
         Directory.CreateDirectory(filmDir);
         profile=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-course")>=0;
         Time.captureFramerate=30;
@@ -50,9 +50,9 @@ public sealed class RouteRunner:MonoBehaviour {
         overlay=FindFirstObjectByType<Overlay>().GetComponent<Canvas>();
         live=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32);
         view.targetTexture=live;
-        if(profile)view.enabled=false;
+        view.enabled=false;
         overlay.renderMode=RenderMode.ScreenSpaceCamera;overlay.worldCamera=view;overlay.planeDistance=.3f;
-        film=new Texture2D(768,432,TextureFormat.RGB24,false);
+        film=new Texture2D(1280,720,TextureFormat.RGB24,false);
         started=lastFrame=Time.realtimeSinceStartupAsDouble;
         do{
         if(laps>0){
@@ -133,16 +133,14 @@ public sealed class RouteRunner:MonoBehaviour {
     void LateUpdate(){
         if(game && game.Mode==Session.ScreenMode.Loading)return;
         if(profile && live && game && game.view){game.view.Render();return;}
-        if(!live || !game || !game.view || Time.frameCount%3!=0)return;
+        if(!live || !game || !game.view || Time.frameCount%2!=0)return;
         Canvas.ForceUpdateCanvases();
         game.view.Render();
         var old=RenderTexture.active;
-        var thumb=RenderTexture.GetTemporary(768,432,0,RenderTextureFormat.ARGB32);
-        Graphics.Blit(live,thumb);
-        RenderTexture.active=thumb;
-        film.ReadPixels(new Rect(0,0,768,432),0,0);film.Apply();
-        File.WriteAllBytes(Path.Combine(filmDir,(frames++).ToString("D5")+".jpg"),film.EncodeToJPG(84));
-        RenderTexture.active=old;RenderTexture.ReleaseTemporary(thumb);
+        RenderTexture.active=live;
+        film.ReadPixels(new Rect(0,0,1280,720),0,0,false);
+        File.WriteAllBytes(Path.Combine(filmDir,(frames++).ToString("D5")+".jpg"),film.EncodeToJPG(90));
+        RenderTexture.active=old;
     }
     void Fail(string msg){Debug.LogError("TF_ROUTE "+msg+" "+(game?game.Mode+" "+game.S.room+" "+game.S.era+" "+game.mira.transform.position:"Boot"));Application.Quit(2);}
     IEnumerator Choose(string label){
@@ -159,9 +157,9 @@ public sealed class RouteRunner:MonoBehaviour {
     }
     IEnumerator Shot(string file,float delay=.42f){
         yield return new WaitForSeconds(delay);
+        if(!game.Room.LightingReady){Fail("Missing illumination");yield break;}
         if(profile)yield break;
-        if(!game.Room.LightingReady){Fail("Lighting not bound");yield break;}
-        Debug.Log("TF_ROUTE "+file+" "+game.Mode+" "+game.S.room+" "+game.S.era+" rev "+game.S.revision);
+        Debug.Log("TF_ROUTE "+file+" "+game.Mode+" "+game.S.room+" "+game.S.era+" rev "+game.S.revision+" frame="+frames);
         Canvas.ForceUpdateCanvases();
         game.view.Render();
         var old=RenderTexture.active;
@@ -173,12 +171,12 @@ public sealed class RouteRunner:MonoBehaviour {
         yield return new WaitForSeconds(.34f);
     }
     IEnumerator Tap(Key k){
-        Debug.Log("TF_KEY "+k+" "+game.mira.transform.position+" "+game.Focus?.command);
+        Debug.Log("TF_KEY frame="+frames+" "+k+" "+game.mira.transform.position+" "+game.Focus?.command);
         key=k;yield return null;yield return null;key=Key.None;
         yield return new WaitForSeconds(k==Key.E?1.98f:k==Key.Q?1.36f:.4f);
     }
     IEnumerator Move(float x,float z,bool exit=false){
-        float end=Time.realtimeSinceStartup+34;
+        float end=Time.realtimeSinceStartup+120;
         int ticks=0;
         while(game.Mode==Session.ScreenMode.Play){
             var p=game.mira.transform.position;

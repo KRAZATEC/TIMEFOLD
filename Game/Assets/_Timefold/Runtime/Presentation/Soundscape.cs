@@ -7,7 +7,7 @@ public sealed class Soundscape:MonoBehaviour,ISound {
     AudioSource fx,air,music,console,ori,gears,hum;
     AudioMixer mixer;
     bool metal,plant,alternate;
-    float settle;
+    float settle,blend;
     AudioSource Channel(string group){
         var channel=gameObject.AddComponent<AudioSource>();
         channel.playOnAwake=false;
@@ -56,10 +56,12 @@ public sealed class Soundscape:MonoBehaviour,ISound {
         console.volume=effects*.72f;ori.volume=effects;gears.volume=effects*.72f;
         if(settle>0 && (settle-=Time.unscaledDeltaTime)<=0)gears.PlayOneShot(tones[11],.55f);
         hum.volume=Mathf.MoveTowards(hum.volume,ambience*(earlier?.31f:.04f),Time.unscaledDeltaTime*.3f);
+        blend=Mathf.MoveTowards(blend,earlier?1:0,Time.unscaledDeltaTime*1.6f);
         AudioListener.volume=master;fx.volume=effects;
-        air.volume=.24f*ambience;music.volume=.55f*score;
+        air.volume=(.245f-.095f*blend)*ambience;
+        music.volume=Mathf.MoveTowards(music.volume,(aligned?.66f:.52f)*score,Time.unscaledDeltaTime*.68f);
         music.pitch=Mathf.MoveTowards(music.pitch,aligned?1.25f:lab?.75f:earlier?1.125f:1,Time.unscaledDeltaTime*.24f);
-        air.pitch=earlier?.67f:lab?.86f:1;
+        air.pitch=Mathf.Lerp(lab?.86f:1,.67f,blend);
     }
     public void Cue(int id){
         switch(id){

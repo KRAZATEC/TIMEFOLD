@@ -1,0 +1,14 @@
+# TIMEFOLD 0.2 · production notes
+
+## Visual design
+The station has two time-specific treatments. Ivory and copper frame the operating station. Salt-stained steel, stranded cables and salt ferns mark the reclaimed rooms. The archive has workbenches, log displays and storage reels. Yellow cable hoists identify the gallery. Ceramic beds and seed trays lead to the trellis. Copper bearings surround the chronal core. The window panes, ocean and sky, lit indicators and core have dedicated shaders. A shared orbit motif links the device, title, launcher and touchpad.
+
+Mira wears an orange field suit with fittings, a visor, a backpack dial and heel markings. Articulated rigid parts use a 31-clip controller. The movement controller owns world translation. The rig supplies local gestures, two-handed reach and procedural contact. ORI follows a bounded position, tests for obstacles, spins its two rotors and changes eye position as it watches a control. These are original stylized assets. A continuous skinned humanoid mesh, carried-object motions and an extra pickup sequence at a separate discovery dock are outside the implemented interactions. Mira starts with the time device equipped.
+
+## Test procedure
+Use the production Boot scene for manual testing. The QA build uses the same scene list and core game code with a separate runner and disposable save directory. It injects device events for locomotion, puzzle actions and menu shortcuts and invokes named menu buttons directly. Review the actual player screenshots at full resolution. Each recorded room is a spoiler. Movie frames come from Unity camera output with a camera-space UI. Timing is fixed at 30 simulation steps per second and one JPEG is sampled every three steps. The AVI contains no audio.
+
+To qualify a phone, install the APK on a permitted ARM64 device. Start offline. Try both touch layouts and every quality preset. Suspend while operating a control, while shifting and immediately after a save. Kill and relaunch, verify the checkpoint, finish the four rooms and replay calibration. Repeat after warm-up. Capture GPU and main-thread times, memory pressure, battery and thermal state. Check physical touch targets, phone speakers and headphones. Repeat gamepad navigation with a physical controller. Separately ask new players to solve the rooms unaided and record confusing clues or controls.
+
+## Scope of evidence
+The artwork and materials are editable in the source project. Automated clip binding and renderer counts do not assess every contact pose, seam or shadow. The English field guide, authored clues and accessibility options are included. Translations, professional voice recording, per-device haptic patterns and a dedicated localization pipeline are absent. Hand-authored hints support the offline game. No hosted AI, public website, Apple signing, store submission or production signing key is included.

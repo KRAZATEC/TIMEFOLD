@@ -1,0 +1,271 @@
+TF_ROUTE Windows 11  (10.0.26300) 64bit Intel(R) UHD Graphics Direct3D11
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.48) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=1 wall=74.7 n=2798 p50=21.01 p95=27.27 p99=36.24 peakUnityMiB=126 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.48) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=2 wall=147.3 n=5598 p50=20.48 p95=27.47 p99=36.24 peakUnityMiB=126 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.21) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=3 wall=219.0 n=8409 p50=20.21 p95=27.39 p99=34.06 peakUnityMiB=126 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.28) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=4 wall=290.0 n=11225 p50=19.91 p95=27.31 p99=33.66 peakUnityMiB=126 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.28) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=5 wall=361.8 n=14035 p50=19.82 p95=27.31 p99=33.50 peakUnityMiB=137 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.14) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=6 wall=434.8 n=16842 p50=19.81 p95=27.51 p99=33.50 peakUnityMiB=137 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.34) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=7 wall=506.6 n=19653 p50=19.76 p95=27.41 p99=33.31 peakUnityMiB=149 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.48) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=8 wall=576.9 n=22463 p50=19.67 p95=27.30 p99=33.24 peakUnityMiB=149 liveMiB=115 camera=1280x720 tier=0
+TF_KEY frame=0 Escape (0.00, 0.02, -2.29) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.45) 
+TF_KEY frame=0 E (-1.48, 0.02, -1.12) Lever
+TF_KEY frame=0 Escape (-1.48, 0.02, -1.01) 
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_ROUTE movement (0.00, 0.02, 5.08) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) SelectDock
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Brake
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Divert
+TF_KEY frame=0 E (1.41, 0.02, -1.01) Flow
+TF_KEY frame=0 Q (-0.08, 0.02, -2.21) 
+TF_ROUTE movement (-0.08, 0.02, 5.56) speed=2 key=W pressed=True enabled=True
+TF_KEY frame=0 Q (0.00, 0.02, -2.29) 
+TF_KEY frame=0 E (-1.55, 0.02, -1.23) Inspect
+TF_KEY frame=0 Q (0.08, 0.02, -2.21) 
+TF_KEY frame=0 J (0.08, 0.02, -2.21) 
+TF_KEY frame=0 Escape (0.08, 0.02, -2.21) 
+TF_KEY frame=0 E (-3.54, 0.02, -0.35) Power
+TF_KEY frame=0 E (-3.53, 0.02, -0.14) Power
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (-1.25, 0.02, -0.14) Coolant
+TF_KEY frame=0 E (1.10, 0.02, -0.14) Phase
+TF_KEY frame=0 E (3.37, 0.02, -0.14) Stabilize
+TF_ROUTE movement (0.10, 0.02, 7.63) speed=2 key=W pressed=True enabled=True
+TF_PROFILE lap=9 wall=644.9 n=25289 p50=19.44 p95=27.16 p99=33.16 peakUnityMiB=149 liveMiB=115 camera=1280x720 tier=0
+TF_ROUTE PASS movie=0 device=Intel(R) UHD Graphics

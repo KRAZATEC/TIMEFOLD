@@ -1,4 +1,29 @@
-# TIMEFOLD · local playtest
+# TIMEFOLD v1.0 · 15 December 2026
+
+The frozen release is private. See [the release notes](Release/v1.0.md) for launch instructions, deliverables and evidence. Earlier checkpoints and their measurements are historical.
+
+## Production pass
+| Area | Outcome |
+|---|---|
+| Art, lighting and shadows | Four room-specific sets, animated coastal sky and water, operating and reclaimed materials, glazing, dynamic key and fill, eight diffuse atlases, eight cubemaps and a 15-sample moving ambient field per wing. |
+| Character, animation and camera | Mira's controller binds 31 clips, procedural foot and hand contact, turning and traversal. The camera retracts immediately, eases out after obstacles and resets pitch. ORI adjusts its offset to keep controls readable. |
+| Physics and interactions | Arrival support, capsule clearance and line of sight are verified. Interrupted shifts restore the original shell, lighting and player position. The entire route uses ordinary movement to reach every required control. |
+| Sound and presentation | Six mixer groups, surface and gear sounds, mechanical cues, blended era ambience and music. The final coast shot removes the old objective. The navigation panel, journal, help, settings and recovery flow support offline play. |
+| Saves | Schema 2 protects both payload and format IDs. Prior saves upgrade on a successful write. The backup and pre-final slots provide recovery and replay. |
+| Performance | The build combines static sections within each wing. Foliage has detail levels. Mobile and lower-memory configurations limit shadow resolution. Scene transitions discard embedded visual meshes and collect unused assets. See [measured timings](PerformanceBudgets.md). |
+| Automated testing | [Seven Edit Mode tests](QA/EditMode.xml) and [three Play Mode tests](QA/PlayMode.xml) passed. Content checks found [no issues in their implemented rules](QA/Content.json). |
+| Gameplay | [The Windows QA player](QA/v100/Route.txt) completed both eras of all four rooms, returned to title after the first puzzle, continued from disk, opened the journal, reached the coast and replayed calibration. |
+| Distribution | [Windows startup](QA/v100/Windows.txt), [Android inspection](QA/v100/Android.txt), [screenshots](QA/v100), the walkthrough and trailer are separate pieces of evidence. |
+
+## Corrections and release limits
+The first native pass exposed stale local reflections during an unload and a background-input issue in the QA player. The move to one active custom cube and the QA-only focus policy corrected them. Earlier reviews showed ORI obscuring a calibration label and the completed objective persisting over the coast. Both were adjusted and checked in the revised recordings. The initial course revealed growing memory from embedded room assets. The final course records the regression check.
+
+The release uses a rigid articulated suit and procedural reach. The route starts with the time device equipped. It has no separate discovery dock or carried-object puzzle. ORI uses authored text and tones. The optional hosted service and browser demo remain deferred. See [production review](QA/v100/Production.md), [asset register](../Licenses/AssetRegister.csv) and [inventory](Inventory.md) for boundaries. Physical phone, controller, audio and unfamiliar-player tests remain open. No Apple or public store release is claimed.
+
+---
+
+## Historical first playable
+
 Private first playable. The four-room game has a validated Windows progression path. It has not cleared production art, accessibility or device qualification. This record uses the supplied scope in Reference/Timefold-Codex-Master-Prompt.md. Keep the original planning CSVs unchanged.
 
 | Phase | Evidence | Remaining acceptance |

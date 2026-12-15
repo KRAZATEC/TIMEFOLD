@@ -139,6 +139,13 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
             Type(Rect(stick,"Stick",0,-154,158,42),"MOVE",19,white,TextAlignmentOptions.Center,true);
         }
     }
+    public void Finale(bool touch,bool pad,bool swap,Action skip){
+        Clear();
+        var msg=Rect(page,"Final transmission",0,42,678,72,.5f,0);Tint(msg,ink);
+        caption=Txt(msg,"",18,-5,642,62,big?26:22,white);
+        string key=touch?"Skip":pad?(swap?"RB":"A"):(swap?"Q":"E");
+        ButtonAt(Rect(page,"Skip",-26,-24,145,58,1,1),touch?key:"["+key+"]   Skip",skip,true);
+    }
     public void Guide(string location,string objective,string verb){
         if(!task)return;
         title.text=location;task.text=objective;prompt.text=verb;prompt.transform.parent.gameObject.SetActive(verb.Length>0);

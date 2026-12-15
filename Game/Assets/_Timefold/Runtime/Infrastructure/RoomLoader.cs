@@ -6,7 +6,9 @@ public sealed class RoomLoader : IRoomLoader {
     public IEnumerator Open(string room){
         if(Current!=null){
             SceneManager.SetActiveScene(SceneManager.GetSceneByName("Persistent"));
-            yield return SceneManager.UnloadSceneAsync(Current);
+            // StationBatching embeds meshes in the build's scene. Normal unload only releases GameObjects.
+            yield return SceneManager.UnloadSceneAsync(Current,UnloadSceneOptions.UnloadAllEmbeddedSceneObjects);
+            yield return UnityEngine.Resources.UnloadUnusedAssets();
             Current=null;
         }
         yield return SceneManager.LoadSceneAsync(room,LoadSceneMode.Additive);

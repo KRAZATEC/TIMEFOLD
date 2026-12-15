@@ -18,7 +18,7 @@ $results=foreach($a in $manifest){
         '^HAP-' {'Runtime/Bootstrap/Session.cs';break}
         default {'Review needed'}
     }
-    if($gaps -contains $a.AssetID){$path='Excluded from this route. See QA/v020/Production.md'}
+    if($gaps -contains $a.AssetID){$path='Excluded from this route. See QA/v100/Production.md'}
     "| $($a.AssetID) | $($a.AssetOrSet) | $path |"
 }
 $tasks=foreach($b in $backlog){
@@ -28,7 +28,7 @@ $tasks=foreach($b in $backlog){
         '^G06|^G12' {'Station, Menus and EditMode';break}
         '^G07' {'Shift and PlayMode';break}
         '^G09' {'Checkpoints and EditMode';break}
-        '^G08|^G10|^G11|^G13' {'Session and v020/Route.txt';break}
+        '^G08|^G10|^G11|^G13' {'Session and v100/Route.txt';break}
         '^G14|^G16|^G17' {'ArtAndMotionBible, Content.json and Craft';break}
         '^G15' {'MotionLibrary and Explorer';break}
         '^G18' {'Soundscape';break}
