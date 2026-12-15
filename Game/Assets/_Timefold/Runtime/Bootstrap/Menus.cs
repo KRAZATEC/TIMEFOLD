@@ -23,7 +23,14 @@ public sealed partial class Session {
     static readonly string[] LateGoals={"Find a way past the shutter.","Recover the missing service span.","Find a crossing to the core.","Recover the core instructions."};
     void Enter(ScreenMode mode){
         Mode=mode;mira.Freeze(mode!=ScreenMode.Play && mode!=ScreenMode.Ending);input.Gameplay(mode==ScreenMode.Play||mode==ScreenMode.Ending);
-        Cursor.visible=true;
+        SetPointer(mode==ScreenMode.Play);
+    }
+    static void SetPointer(bool capture){
+        if(Application.isMobilePlatform || Application.isBatchMode)return;
+#if !TF_ROUTE
+        Cursor.lockState=capture?CursorLockMode.Locked:CursorLockMode.None;
+        Cursor.visible=!capture;
+#endif
     }
     void Title(){
         Enter(ScreenMode.Title);
@@ -63,7 +70,7 @@ public sealed partial class Session {
     void Help(){
         string live=options.swap?"Q / RB operates. E / South folds time.":"E / South operates. Q / RB folds time.";
         string touch=options.left?"lower right to move and upper left to look.":"lower left to move and upper right to look.";
-        Dialog("Field guide","WASD or left stick to walk. Hold Shift to run. Drag with right mouse or use right stick to look. R recenters.\n\n"+live+" J / North opens records. H / West asks ORI. Esc / Menu pauses. Drag "+touch,"Swap Use and Shift",()=>{
+        Dialog("Field guide","WASD / left stick to move. Shift runs. Space / East jumps. Move the mouse or right stick to look around. R recenters.\n\n"+live+" J / North opens records. H / West asks ORI. Esc / Menu pauses and frees the pointer. Drag "+touch,"Swap Use and Shift",()=>{
             options.swap=!options.swap;input.Layout(options.swap);options.Save();Help();
         },Back);
     }
@@ -114,7 +121,7 @@ public sealed partial class Session {
         Enter(ScreenMode.Play);
         ui.Hud(input.Touch,options.left,i=>{switch(i){
             case 0:input.tapPause=true;break;case 1:input.tapJournal=true;break;case 2:input.tapHint=true;break;
-            case 3:input.tapShift=true;break;case 4:input.tapUse=true;break;
+            case 3:input.tapShift=true;break;case 4:input.tapUse=true;break;case 5:input.tapJump=true;break;
         }});
         if(lost)ui.Notice(disk.Error);
         lastRev=-1;Refresh();

@@ -5,17 +5,18 @@ import os, subprocess, re, wave, shutil
 import numpy as np
 root=Path(__file__).resolve().parents[2]
 work=root/'Scratch'
-frames=work/'Frames100'
-out=root/'Builds/1.0.0/TIMEFOLD-Trailer.mp4'
+frames=work/'Frames110'
+out=root/'Builds/1.1.0/TIMEFOLD-Trailer.mp4'
 exe=shutil.which('ffmpeg') or next((work/'TrailerTool/imageio_ffmpeg/binaries').glob('ffmpeg*.exe'))
-log=(work/'Film100.log').read_text(encoding='utf8')
+log=(work/'Film110.log').read_text(encoding='utf8')
 total=int(re.search(r'TF_ROUTE PASS movie=(\d+)',log).group(1))
 marks={k:int(v) for k,v in re.findall(r'TF_ROUTE (\d+\w?)-\S+ [^\n]*?frame=(\d+)',log)}
 fps=15
 # 100 bpm, nine frames per beat. Cuts are tied to solution-independent landmarks.
 edl=[
  ('00',-4,36,'opening'),
- ('01',-3,36,'Archive Lobby'),
+ ('01',-3,18,'Archive Lobby'),
+ ('01b',-64,81,'orbit and jump'),
  ('02',-31,36,'time shift'),
  ('03',-41,36,'shutter'),
  ('04',-4,36,'gallery'),
@@ -105,7 +106,7 @@ for i,n,label in labels:
         else:
             title('TIME','625-tw',297,111,bone,i,n)
             title('FOLD',632,297,111,mint,i,n)
-            title('V 1 . 0      /      W I N D O W S     +     A N D R O I D','(w-tw)/2',448,21,gold,i,n)
+            title('V 1 . 1      /      W I N D O W S     +     A N D R O I D','(w-tw)/2',448,21,gold,i,n)
     else:
         # Preserve the player's objectives and controls throughout the gameplay clips.
         filters.append(f'fade=t=in:s={i}:n=3')

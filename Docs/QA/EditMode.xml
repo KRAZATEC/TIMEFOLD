@@ -1,51 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:13Z" duration="0.4845682">
-  <test-suite type="TestSuite" id="1000" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:13Z" duration="0.484568" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.2166345">
+  <test-suite type="TestSuite" id="1000" name="TIMEFOLD" fullname="TIMEFOLD" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.216635" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1009" name="Timefold.EditMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.EditMode.dll" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:13Z" duration="0.459591" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1009" name="Timefold.EditMode.dll" fullname="C:/Users/light/Downloads/TIMELESS/Game/Library/ScriptAssemblies/Timefold.EditMode.dll" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.202545" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="22548" />
+        <property name="_PID" value="5904" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestFixture" id="1001" name="Rules" fullname="Rules" classname="Rules" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:13Z" duration="0.453997" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestFixture" id="1001" name="Rules" fullname="Rules" classname="Rules" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.198495" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-case id="1002" name="ClosedDoorAndStaleInputs" fullname="Rules.ClosedDoorAndStaleInputs" methodname="ClosedDoorAndStaleInputs" classname="Rules" runstate="Runnable" seed="1009293951" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:12Z" duration="0.050405" asserts="0">
+        <test-case id="1002" name="ClosedDoorAndStaleInputs" fullname="Rules.ClosedDoorAndStaleInputs" methodname="ClosedDoorAndStaleInputs" classname="Rules" runstate="Runnable" seed="1248380338" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.035215" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1007" name="ExhaustiveCoreSettings" fullname="Rules.ExhaustiveCoreSettings" methodname="ExhaustiveCoreSettings" classname="Rules" runstate="Runnable" seed="1892553983" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:12Z" duration="0.005638" asserts="0">
+        <test-case id="1007" name="ExhaustiveCoreSettings" fullname="Rules.ExhaustiveCoreSettings" methodname="ExhaustiveCoreSettings" classname="Rules" runstate="Runnable" seed="936718401" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.007847" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1005" name="InvalidFacts" fullname="Rules.InvalidFacts" methodname="InvalidFacts" classname="Rules" runstate="Runnable" seed="1250716588" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:12Z" duration="0.000774" asserts="0">
+        <test-case id="1005" name="InvalidFacts" fullname="Rules.InvalidFacts" methodname="InvalidFacts" classname="Rules" runstate="Runnable" seed="1809861942" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.000856" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1003" name="ReservationCancellation" fullname="Rules.ReservationCancellation" methodname="ReservationCancellation" classname="Rules" runstate="Runnable" seed="1296631534" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:12Z" duration="0.001302" asserts="0">
+        <test-case id="1003" name="ReservationCancellation" fullname="Rules.ReservationCancellation" methodname="ReservationCancellation" classname="Rules" runstate="Runnable" seed="1928846635" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.000740" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
           </properties>
         </test-case>
-        <test-case id="1008" name="SaveIntegrity" fullname="Rules.SaveIntegrity" methodname="SaveIntegrity" classname="Rules" runstate="Runnable" seed="892444943" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:12Z" duration="0.217597" asserts="0">
-          <properties>
-            <property name="retryIteration" value="0" />
-            <property name="repeatIteration" value="0" />
-          </properties>
-          <output><![CDATA[IOException
-]]></output>
-        </test-case>
-        <test-case id="1006" name="UpgradeAndFailedReplacement" fullname="Rules.UpgradeAndFailedReplacement" methodname="UpgradeAndFailedReplacement" classname="Rules" runstate="Runnable" seed="503387275" result="Passed" start-time="2026-12-15 11:32:12Z" end-time="2026-12-15 11:32:13Z" duration="0.122740" asserts="0">
+        <test-case id="1008" name="SaveIntegrity" fullname="Rules.SaveIntegrity" methodname="SaveIntegrity" classname="Rules" runstate="Runnable" seed="2137657869" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.070206" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />
@@ -53,7 +45,15 @@
           <output><![CDATA[IOException
 ]]></output>
         </test-case>
-        <test-case id="1004" name="WrongChoicesAndEnding" fullname="Rules.WrongChoicesAndEnding" methodname="WrongChoicesAndEnding" classname="Rules" runstate="Runnable" seed="757348153" result="Passed" start-time="2026-12-15 11:32:13Z" end-time="2026-12-15 11:32:13Z" duration="0.008761" asserts="0">
+        <test-case id="1006" name="UpgradeAndFailedReplacement" fullname="Rules.UpgradeAndFailedReplacement" methodname="UpgradeAndFailedReplacement" classname="Rules" runstate="Runnable" seed="1223986654" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.055217" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[IOException
+]]></output>
+        </test-case>
+        <test-case id="1004" name="WrongChoicesAndEnding" fullname="Rules.WrongChoicesAndEnding" methodname="WrongChoicesAndEnding" classname="Rules" runstate="Runnable" seed="187969797" result="Passed" start-time="2026-12-15 13:30:45Z" end-time="2026-12-15 13:30:45Z" duration="0.002159" asserts="0">
           <properties>
             <property name="retryIteration" value="0" />
             <property name="repeatIteration" value="0" />

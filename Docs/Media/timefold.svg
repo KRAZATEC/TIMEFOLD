@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="448" viewBox="0 0 1440 448" role="img" aria-labelledby="title desc">
+<title id="title">TIMEFOLD</title><desc id="desc">Aster Research Station. One station. Two eras. Twenty years apart.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2=".4"><stop stop-color="#071923"/><stop offset="1" stop-color="#0c3340"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff6c4"/><stop offset="1" stop-color="#ffa960"/></radialGradient>
+ <radialGradient id="glow"><stop stop-color="#32dcca" stop-opacity=".24"/><stop offset="1" stop-color="#32dcca" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#8bf5f0" opacity=".09"/><path d="M0 4V0H4" fill="none" stroke="#77bebb" opacity=".32"/></pattern>
+ <clipPath id="bay"><rect x="0" y="0" width="1440" height="448" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#bay)">
+ <rect width="1440" height="448" fill="url(#night)"/>
+ <rect x="720" width="720" height="448" fill="url(#grid)"/>
+ <circle cx="1127" cy="228" r="350" fill="url(#glow)"/>
+ <g fill="none" stroke="#5bd6d4">
+ <path d="M709 326 Q811 265 922 326T1154 327 1402 335 1570 319" opacity=".35"/>
+ <path d="M731 343 Q823 274 933 337T1157 342 1410 346 1615 313" opacity=".25"/>
+ <path d="M749 367 Q839 289 942 353T1165 353 1415 362 1619 334" opacity=".16"/>
+ </g>
+ <g transform="translate(1127 224)" fill="none">
+  <g stroke="#86c3c6" opacity=".45">
+   <circle r="263"/><circle r="218" stroke-dasharray="2 10" stroke-width="5"/><circle r="173"/>
+   <path d="M-320 0H315M0-245V240M-165-165 165 165M-165 165 165-165" stroke-dasharray="3 9"/>
+  </g>
+  <g stroke="#7ef4dd" stroke-width="12" transform="rotate(-30)">
+   <circle r="182" stroke-dasharray="640 190 80 234"/>
+   <circle r="125" stroke-width="4" stroke-dasharray="2 6"/>
+   <ellipse rx="108" ry="185" stroke-width="5" opacity=".62"/>
+  </g>
+  <g stroke="#fdbb67" transform="rotate(22)">
+   <ellipse rx="216" ry="73" stroke-width="6" stroke-dasharray="225 45 560 160"/>
+   <circle r="136" stroke-width="13" stroke-dasharray="377 580"/>
+   <circle cx="-216" r="10" fill="#fdbb67"/>
+  </g>
+  <circle r="81" stroke="#94ffeb" stroke-width="2"/>
+  <circle r="67" stroke="#7cebd9" stroke-width="6" stroke-dasharray="326 95" transform="rotate(85)"/>
+  <circle r="36" fill="url(#sun)"/>
+  <g fill="#d4fff1"><circle cx="159" cy="-90" r="9"/><circle cx="-185" cy="-79" r="4"/><circle cx="157" cy="158" r="5"/></g>
+ </g>
+ <g font-family="DejaVu Sans,Segoe UI,sans-serif">
+  <g fill="#7df5dc"><rect x="76" y="78" width="38" height="4"/><text x="132" y="87" font-size="21" font-weight="bold" letter-spacing="5">ASTER RESEARCH STATION</text></g>
+  <text x="64" y="241" font-size="126" font-weight="bold" letter-spacing="-5" fill="#fff6dc">TIME<tspan fill="#7cf3d9">FOLD</tspan></text>
+  <text x="76" y="310" font-size="31" fill="#e3ece8">One station. Two eras. Twenty years apart.</text>
+  <g font-size="17" font-weight="bold" letter-spacing="4">
+   <text x="76" y="390" fill="#ffc078">V1.1</text>
+   <text x="176" y="390" fill="#b4d8dd">OFFLINE   /   PUZZLE ADVENTURE</text>
+  </g>
+ </g>
+</g></svg>

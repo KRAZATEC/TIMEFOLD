@@ -10,6 +10,8 @@ namespace Timefold {
 public sealed class RouteRunner:MonoBehaviour {
     Session game;
     Keyboard keyboard;
+    Mouse simulatedMouse;
+    Vector2 mouseMotion;
     Key key=Key.None;
     float deadline;
     string root;
@@ -36,12 +38,13 @@ public sealed class RouteRunner:MonoBehaviour {
     int frames;
     string filmDir;
     IEnumerator Start(){
-        root=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Docs","QA","v100"));
+        root=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Docs","QA","v110"));
         Directory.CreateDirectory(root);deadline=Time.realtimeSinceStartup+700;
         InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+        simulatedMouse=InputSystem.AddDevice<Mouse>();
         keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.onBeforeUpdate+=Press;
         while(!(game=FindFirstObjectByType<Session>())||game.Mode!=Session.ScreenMode.Title)yield return null;
-        filmDir=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Scratch","Frames100"));
+        filmDir=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","..","..","Scratch","Frames110"));
         Directory.CreateDirectory(filmDir);
         profile=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-course")>=0;
         Time.captureFramerate=30;
@@ -64,7 +67,18 @@ public sealed class RouteRunner:MonoBehaviour {
         if(laps>0)yield return Choose("Replace checkpoint");
         yield return Arrival(0);
         yield return Shot("01-Archive");
+        if(!profile){
+            yield return Orbit();
+            yield return Jump();
+        }
         yield return Move(0,-2.35f);
+        if(!profile){
+            key=Key.Space;yield return null;key=Key.Q;yield return null;key=Key.None;
+            yield return new WaitForSeconds(.78f);
+            if(game.S.revision!=0 || game.S.era!=Era.Later || !game.mira.Grounded){
+                Fail("Airborne shift was admitted");yield break;
+            }
+        }
         yield return Tap(Key.Q);
         yield return Shot("02-Earlier");
         yield return Move(-1.44f,-1.04f);
@@ -116,7 +130,34 @@ public sealed class RouteRunner:MonoBehaviour {
         Debug.Log("TF_ROUTE PASS movie="+frames+" device="+SystemInfo.graphicsDeviceName);
         Application.Quit(0);
     }
-    void Press(){if(keyboard!=null)InputSystem.QueueStateEvent(keyboard,key==Key.None?new KeyboardState():new KeyboardState(key));}
+    IEnumerator Orbit(){
+        float start=game.mira.yaw,turn=0;
+        Debug.Log("TF_ORBIT begin frame="+frames);
+        mouseMotion=new Vector2(3f/.135f,0);
+        for(int i=0;i<120;i++){
+            float last=game.mira.yaw;
+            yield return null;
+            turn+=Mathf.DeltaAngle(last,game.mira.yaw);
+        }
+        mouseMotion=Vector2.zero;yield return null;
+        if(Mathf.Abs(turn-360)>1 || Mathf.Abs(Mathf.DeltaAngle(start,game.mira.yaw))>1){Fail("Mouse orbit "+turn);yield break;}
+        Debug.Log("TF_ORBIT PASS degrees="+turn+" end="+frames);
+    }
+    IEnumerator Jump(){
+        float baseY=game.mira.transform.position.y;
+        key=Key.Space;yield return null;key=Key.None;
+        yield return new WaitForSeconds(.19f);
+        var height=game.mira.transform.position.y-baseY;
+        if(height<.55f || height>1 || game.mira.Grounded){Fail("Jump height "+height);yield break;}
+        yield return Shot("01b-Jump",.035f);
+        yield return new WaitForSeconds(.25f);
+        if(!game.mira.Grounded || Mathf.Abs(game.mira.transform.position.y-baseY)>.08f){Fail("Jump landing");yield break;}
+        Debug.Log("TF_JUMP PASS height="+height);
+    }
+    void Press(){
+        if(keyboard!=null)InputSystem.QueueStateEvent(keyboard,key==Key.None?new KeyboardState():new KeyboardState(key));
+        if(simulatedMouse!=null)InputSystem.QueueStateEvent(simulatedMouse,new MouseState{delta=mouseMotion});
+    }
     void OnDestroy(){InputSystem.onBeforeUpdate-=Press;}
     void Update(){
         if(profile){

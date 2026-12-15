@@ -8,8 +8,15 @@ public sealed class Explorer:MonoBehaviour {
     float actual,cooldown,contactTime,stillTime,peak;
     float nextSill;
     bool sprint;
+    const float Gravity=21f, JumpHeight=.83f;
+    const float Grace=.075f, Buffer=.1f;
+    float grace,queued,landing;
+    bool rising;
+    public bool Grounded=>cc && cc.isGrounded && !rising;
+    public bool Launched{get;private set;}
+    public bool Landed{get;private set;}
     public void Crossing(bool approach,bool leaving){
-        if(Time.time<nextSill || Speed<.45f)return;
+        if(!Grounded || Time.time<nextSill || Speed<.45f)return;
         if(!approach && !leaving)return;
         Act(leaving?"UpDeck":transform.forward.z<0?"DownDeck":"OverSill");
         cooldown=.42f;nextSill=Time.time+.85f;
@@ -30,6 +37,19 @@ public sealed class Explorer:MonoBehaviour {
     }
     void LateUpdate(){
         if(!rig || rig.speed==0)return;
+        if(rising || landing>0){
+            // Blend against the evaluated stride. The capsule owns the full vertical trajectory.
+            float tuck=rising?.5f+.5f*(1-Mathf.Clamp01(Mathf.Abs(vertical)/6f)):landing;
+            for(int i=0;i<2;i++){
+                float spread=i==0?-1:1;
+                float knee=rising?68+spread*14:39;
+                thighs[i].localRotation=Quaternion.Slerp(thighs[i].localRotation,Quaternion.Euler(-knee*.72f,0,6*spread),tuck);
+                knees[i].localRotation=Quaternion.Slerp(knees[i].localRotation,Quaternion.Euler(knee,0,0),tuck);
+                arms[i].localRotation=Quaternion.Slerp(arms[i].localRotation,Quaternion.Euler(spread*37-8,0,27*spread),tuck);
+                elbows[i].localRotation=Quaternion.Slerp(elbows[i].localRotation,Quaternion.Euler(-38,0,0),tuck);
+            }
+            if(rising)return;
+        }
         for(int i=0;i<2;i++){
             var hip=thighs[i];
             if(Physics.Raycast(hip.position+Vector3.up*.1f,Vector3.down,out var hit,1.22f,StationRoom.Solid,QueryTriggerInteraction.Ignore)){
@@ -67,6 +87,7 @@ public sealed class Explorer:MonoBehaviour {
         if(!cc)cc=GetComponent<CharacterController>();
         cc.enabled=false;transform.position=position;transform.rotation=Quaternion.identity;cc.enabled=true;
         velocity=Vector3.zero;vertical=yaw=0;pitch=16;
+        grace=queued=landing=0;Launched=Landed=rising=Footstep=false;
         boom=4.15f; contact=null;actual=cooldown=stillTime=peak=0;
         if(rig)rig.Play("Stride",0,0);
     }
@@ -75,31 +96,51 @@ public sealed class Explorer:MonoBehaviour {
         if(delta.sqrMagnitude>.001f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(delta),dt*690);
         float approach=Mathf.Min(.08f,Mathf.Max(0,delta.magnitude-1.015f));
         cc.Move(delta.normalized*Mathf.Min(approach,dt*1.45f));
-        velocity=Vector3.zero;
+        velocity=Vector3.zero;queued=0;
     }
-    public void Move(Vector2 input,bool run,float dt){
+    public void Move(Vector2 input,bool run,float dt,bool jump=false){
+        Launched=Landed=false;
+        if(dt<=0)return;
+        landing=Mathf.Max(0,landing-dt*6.5f);
+        bool floor=cc.isGrounded && !rising;
+        grace=floor?Grace:Mathf.Max(0,grace-dt);
+        queued=jump?Buffer:Mathf.Max(0,queued-dt);
+        if(queued>0 && grace>0 && !rising){
+            vertical=Mathf.Sqrt(2*Gravity*JumpHeight);
+            Launched=rising=true;grace=queued=landing=0;
+            contact=null;cooldown=.22f;
+        }
         sprint=run;
         Vector3 goal=Quaternion.Euler(0,yaw,0)*new Vector3(input.x,0,input.y)*(run?4:2);
-        if(rig && cooldown<=0 && velocity.magnitude<.1f && goal.sqrMagnitude>.15f){
+        if(floor && !rising && rig && cooldown<=0 && velocity.magnitude<.1f && goal.sqrMagnitude>.15f){
             float turn=Vector3.SignedAngle(transform.forward,goal,Vector3.up);
             if(Mathf.Abs(turn)>65){Act((Mathf.Abs(turn)>128?"Pivot":"Turn")+(turn>0?"Right":"Left"));cooldown=.33f;}
         }
-        velocity=Vector3.MoveTowards(velocity,goal,dt*(goal.sqrMagnitude>0?10:14));
-        vertical=cc.isGrounded?-1.2f:Mathf.Max(-14,vertical-21*dt);
+        velocity=Vector3.MoveTowards(velocity,goal,dt*(floor?(goal.sqrMagnitude>0?10:14):6));
+        if(floor && !rising)vertical=-1.2f;
+        float next=Mathf.Max(-14,vertical-Gravity*dt);
+        float average=(vertical+next)*.5f;
+        vertical=next;
         if(velocity.sqrMagnitude>.015f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(velocity),dt*590);
-        cc.Move((velocity+Vector3.up*vertical)*dt);
+        var hit=cc.Move((velocity+Vector3.up*average)*dt);
+        if((hit & CollisionFlags.Above)!=0 && vertical>0)vertical=0;
+        if((hit & CollisionFlags.Below)!=0 && vertical<=0){
+            Landed=rising || vertical<-4;
+            if(Landed){landing=1;cooldown=.17f;}
+            rising=false;vertical=-1.2f;
+        }
     }
     public void Pose(float dt,bool use,bool shift,bool finished){
         float speed=Vector3.ProjectOnPlane(cc.velocity,Vector3.up).magnitude;
         pace=Mathf.MoveTowards(pace,Mathf.Clamp01(speed*.54f),dt*7);
         float old=phase;phase+=dt*Mathf.Lerp(8,11,Mathf.InverseLerp(2,4,speed))*pace;
-        Footstep=pace>.4f && Mathf.FloorToInt(old/Mathf.PI)!=Mathf.FloorToInt(phase/Mathf.PI);
+        Footstep=Grounded && !Landed && pace>.4f && Mathf.FloorToInt(old/Mathf.PI)!=Mathf.FloorToInt(phase/Mathf.PI);
         if(rig){
             cooldown-=dt;
             rig.SetFloat(Pace,speed,.08f,dt);
             peak=Mathf.Max(speed,peak);
             stillTime=use||shift||speed>.09f?0:stillTime+dt;
-            if(!use && !shift && cooldown<=0){
+            if(Grounded && !use && !shift && cooldown<=0){
                 if(stillTime>6){Act(((int)Time.time/6)%2==0?"ReadDevice":"Observe");stillTime=0;}
                 if(actual<.09f && speed>.09f){Act(sprint?"RunStart":"Launch");cooldown=.24f;}
                 else if(actual>.09f && speed<.09f){Act(peak>2.6f?"RunStop":"BrakeStep");peak=0;cooldown=.23f;}
@@ -127,7 +168,8 @@ public sealed class Explorer:MonoBehaviour {
     }
     float boom=4.15f;
     public void CameraStep(Camera cam,Vector2 look,float dt,bool recenter){
-        yaw+=look.x; pitch=Mathf.Clamp(pitch-look.y,4,43);
+        yaw=Mathf.Repeat(yaw+look.x,360f);
+        pitch=Mathf.Clamp(pitch-look.y,-14,65);
         if(recenter){
             float k=1-Mathf.Exp(-dt*8);
             yaw=Mathf.LerpAngle(yaw,0,k);pitch=Mathf.Lerp(pitch,16,k);

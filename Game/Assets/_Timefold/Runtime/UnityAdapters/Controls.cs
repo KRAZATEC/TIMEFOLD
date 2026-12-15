@@ -4,24 +4,26 @@ using System;
 namespace Timefold {
 public sealed class Controls:IControls,IDisposable {
     readonly InputActionMap game=new InputActionMap("Gameplay"),ui=new InputActionMap("UI");
-    readonly InputAction walk,look,use,shift,journal,hint,run,home,pause,back;
-    public bool tapUse,tapShift,tapHint,tapJournal,tapPause;
+    readonly InputAction walk,look,use,shift,journal,hint,run,home,pause,back,jump;
+    public bool tapUse,tapShift,tapHint,tapJournal,tapPause,tapJump;
     public Vector2 stick,drag;
     int stickId=-1,dragId=-1;
     public bool Touch=>Application.isMobilePlatform || Touchscreen.current!=null;
     public bool Pad=>Gamepad.current!=null && (Keyboard.current==null||Gamepad.current.lastUpdateTime>Keyboard.current.lastUpdateTime);
-    public bool Use=>use.WasPressedThisFrame()||tapUse;
-    public bool Shift=>shift.WasPressedThisFrame()||tapShift;
+    public bool Use=>game.enabled && (use.WasPressedThisFrame()||tapUse);
+    public bool Shift=>game.enabled && (shift.WasPressedThisFrame()||tapShift);
     public bool Pause=>pause.WasPressedThisFrame()||back.WasPressedThisFrame()||tapPause;
-    public bool Journal=>journal.WasPressedThisFrame()||tapJournal;
-    public bool Hint=>hint.WasPressedThisFrame()||tapHint;
+    public bool Journal=>game.enabled && (journal.WasPressedThisFrame()||tapJournal);
+    public bool Hint=>game.enabled && (hint.WasPressedThisFrame()||tapHint);
     public bool Run=>run.IsPressed()||stick.magnitude>.86f||walk.ReadValue<Vector2>().magnitude>.9f&&Pad;
+    public bool Jump=>game.enabled && (jump.WasPressedThisFrame()||tapJump);
     public bool Center=>home.IsPressed();
     public Vector2 Motion=>Vector2.ClampMagnitude(walk.ReadValue<Vector2>()+stick,1);
     public Vector2 Look {
         get{
             Vector2 v=look.ReadValue<Vector2>()*(115*Time.deltaTime)+drag*.13f;
-            if(Mouse.current!=null && Mouse.current.rightButton.isPressed)v+=Mouse.current.delta.ReadValue()*.135f;
+            if(game.enabled && Mouse.current!=null && !Application.isMobilePlatform)
+                v+=Mouse.current.delta.ReadValue()*.135f;
             return v;
         }
     }
@@ -34,6 +36,7 @@ public sealed class Controls:IControls,IDisposable {
         look=game.AddAction("Orbit",InputActionType.Value,"<Gamepad>/rightStick");
         use=Key("Operate","e","buttonSouth");shift=Key("Fold","q","rightShoulder");hint=Key("Hint","h","buttonWest");
         journal=Key("Records","j","buttonNorth");pause=Key("Pause","escape","start");
+        jump=Key("Jump","space","buttonEast");
         run=Key("Run","leftShift","leftStickPress");home=Key("Center","r","rightStickPress");back=Key("Close","escape","buttonEast",ui);
         back.AddBinding("<Gamepad>/start");back.AddBinding("<Keyboard>/j");
         Gameplay(false);
@@ -65,7 +68,7 @@ public sealed class Controls:IControls,IDisposable {
         if(!held)stickId=-1;
         if(!looking)dragId=-1;
     }
-    public void Clear(){tapUse=tapShift=tapPause=tapJournal=tapHint=false;}
+    public void Clear(){tapUse=tapShift=tapPause=tapJournal=tapHint=tapJump=false;}
     public void Gameplay(bool value){
         game.Disable();ui.Disable(); (value?game:ui).Enable(); Clear();
         stickId=dragId=-1;stick=drag=Vector2.zero;

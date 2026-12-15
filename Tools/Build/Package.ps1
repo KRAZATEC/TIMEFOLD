@@ -3,11 +3,11 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 Push-Location $root
 try {
-    $outputs=Join-Path $root 'Builds/1.0.0'
+    $outputs=Join-Path $root 'Builds/1.1.0'
     New-Item -Type Directory -Force -Path $outputs|Out-Null
     if($Screenshots){
-        $shots=Get-ChildItem "$root/Docs/QA/v100" -Filter '*.png' -File|Sort-Object Name
-        if($shots.Count -ne 14){throw 'Expected 14 route captures.'}
+        $shots=Get-ChildItem "$root/Docs/QA/v110" -Filter '*.png' -File|Sort-Object Name
+        if($shots.Count -ne 15){throw 'Expected 15 route captures.'}
         $archive=[IO.Compression.ZipFile]::Open("$outputs/TIMEFOLD-Screenshots.zip",[IO.Compression.ZipArchiveMode]::Create)
         try{
             foreach($shot in $shots){
@@ -58,11 +58,11 @@ try {
             Write-Output "$($files.Count) source files"
         }finally{$check.Dispose()}
     }
-    $list=foreach($name in 'TIMEFOLD-Windows-x64.zip','TIMEFOLD-Walkthrough.avi','TIMEFOLD-Trailer.mp4','TIMEFOLD-Screenshots.zip','TIMEFOLD-Source.zip','Android/TIMEFOLD.apk'){
+    $list=foreach($name in 'TIMEFOLD-Windows-x64.zip','TIMEFOLD-Walkthrough.avi','TIMEFOLD-Trailer.mp4','TIMEFOLD-Field-Guide.html','TIMEFOLD-Screenshots.zip','TIMEFOLD-Source.zip','Android/TIMEFOLD.apk'){
         if(Test-Path "$outputs/$name"){
             $asset=Get-Item "$outputs/$name"
             [ordered]@{file=$name;bytes=$asset.Length;sha256=(Get-FileHash $asset.FullName -Algorithm SHA256).Hash}
         }
     }
-    [ordered]@{editor='6000.2.6f1';version='1.0.0';channel='private release';files=$list}|ConvertTo-Json -Depth 4|Set-Content "$outputs/Manifest.json"
+    [ordered]@{editor='6000.2.6f1';version='1.1.0';channel='private release';files=$list}|ConvertTo-Json -Depth 4|Set-Content "$outputs/Manifest.json"
 }finally{Pop-Location}

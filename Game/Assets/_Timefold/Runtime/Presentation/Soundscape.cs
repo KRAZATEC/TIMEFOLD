@@ -3,7 +3,7 @@ using System;
 using UnityEngine.Audio;
 namespace Timefold {
 public sealed class Soundscape:MonoBehaviour,ISound {
-    readonly AudioClip[] tones=new AudioClip[13];
+    readonly AudioClip[] tones=new AudioClip[15];
     AudioSource fx,air,music,console,ori,gears,hum;
     AudioMixer mixer;
     bool metal,plant,alternate;
@@ -47,6 +47,8 @@ public sealed class Soundscape:MonoBehaviour,ISound {
         tones[9]=Compose("Trellis",.22f,46,58,0,0);
         tones[10]=Compose("Canvas",.115f,0,0,0);
         tones[11]=Compose("Ratchet",.31f,65,123,398,0);
+        tones[13]=Compose("Push off",.19f,124,185,0,0);
+        tones[14]=Compose("Boots down",.24f,62,84,158,0,0);
         tones[12]=Compose("Charge",.34f,440,660,880);
         hum=Loop("Ambience",Compose("Circulation",7,54,58,108,216,0));
         air=Loop("Ambience",Compose("Surf",9,0,0,48,52,72));music=Loop("Music",Compose("Over the bay",16,110,164.81,220,246.94,329.63,415.3));
@@ -71,6 +73,8 @@ public sealed class Soundscape:MonoBehaviour,ISound {
                 fx.PlayOneShot(tones[plant?9:metal?8:1],alternate?.24f:.31f);
                 fx.PlayOneShot(tones[10],.06f);
                 break;
+            case 13:fx.PlayOneShot(tones[13],.35f);break;
+            case 14:fx.PlayOneShot(tones[14],.54f);fx.PlayOneShot(tones[plant?9:metal?8:1],.28f);break;
             case 3:fx.PlayOneShot(tones[12],.51f);fx.PlayOneShot(tones[3],.83f);break;
             case 4:ori.PlayOneShot(tones[4],.67f);break;
             case 5:gears.PlayOneShot(tones[5],.72f);settle=1.12f;break;

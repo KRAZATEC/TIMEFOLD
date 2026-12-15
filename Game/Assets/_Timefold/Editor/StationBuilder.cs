@@ -12,7 +12,7 @@ public static partial class StationBuilder {
     public static void Bake(){
         PlayerSettings.companyName="Aster Works";
         PlayerSettings.productName="TIMEFOLD";
-        PlayerSettings.bundleVersion="1.0.0";
+        PlayerSettings.bundleVersion="1.1.0";
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.AutoRotation;
         PlayerSettings.allowedAutorotateToPortrait=PlayerSettings.allowedAutorotateToPortraitUpsideDown=false;
         PlayerSettings.allowedAutorotateToLandscapeLeft=PlayerSettings.allowedAutorotateToLandscapeRight=true;
@@ -51,15 +51,15 @@ public static partial class StationBuilder {
     public static void Android(){
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,"com.asterworks.timefold");
         PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);
-        PlayerSettings.Android.bundleVersionCode=3;
+        PlayerSettings.Android.bundleVersionCode=4;
         PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
         Pack(BuildTarget.Android,"Android/TIMEFOLD.apk");
     }
     static void Pack(BuildTarget target,string location) {
-        PlayerSettings.bundleVersion="1.0.0";
+        PlayerSettings.bundleVersion="1.1.0";
         var list=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
         if(list.Length!=7)throw new System.Exception("Run Bake first");
-        string path=Path.GetFullPath("../Builds/1.0.0/"+location);
+        string path=Path.GetFullPath("../Builds/1.1.0/"+location);
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=list,locationPathName=path,target=target,options=target==BuildTarget.Android?BuildOptions.Development:BuildOptions.None,extraScriptingDefines=location.StartsWith("Traversal")?new[]{"TF_ROUTE"}:new string[0]});
         Debug.Log("TF_BUILD "+report.summary.result+" "+report.summary.totalSize);

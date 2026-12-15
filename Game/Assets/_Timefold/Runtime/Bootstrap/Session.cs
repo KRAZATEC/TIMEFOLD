@@ -30,7 +30,7 @@ public sealed partial class Session:MonoBehaviour {
         drone=ori.GetComponent<DroneMotion>();
         options=Options.Load();options.Apply();budget=gameObject.AddComponent<RenderBudget>();budget.Select(options.quality,view);input=new Controls();input.Layout(options.swap);
 #if TF_ROUTE
-        options.swap=false;input.Layout(false);
+        options.swap=false;options.sensitivity=1;input.Layout(false);
 #endif
         #if TF_ROUTE
         disk=new Checkpoints(Path.Combine(Application.temporaryCachePath,"Route-"+Guid.NewGuid()));
@@ -75,14 +75,17 @@ public sealed partial class Session:MonoBehaviour {
         lost=!disk.Write("run",S);ui.Notice(lost?disk.Error:"");return !lost;
     }
     void OnApplicationPause(bool paused){if(paused)Suspend();}
-    void OnApplicationFocus(bool focus){if(!focus && !Application.isBatchMode)Suspend();}
+    void OnApplicationFocus(bool focus){
+        if(!focus && !Application.isBatchMode)Suspend();
+        SetPointer(focus && Mode==ScreenMode.Play);
+    }
     void Suspend(){
         if(!inRun || Mode!=ScreenMode.Play)return;
         pending.Cancel();
         if(Step!=Stage.Available){interrupted=true;return;}
         Save();Pause();
     }
-    void OnDestroy(){input?.Dispose();}
+    void OnDestroy(){SetPointer(false);input?.Dispose();}
     // Keep touch clicks queued if the EventSystem updates after this component.
     void Update(){try{Tick();}finally{input?.Clear();}}
     void Tick(){
@@ -101,7 +104,9 @@ public sealed partial class Session:MonoBehaviour {
         input.ReadTouch(options.left);
         Room.Animate(dt,options.reduced);air.Advance(dt,options.reduced);
         if(!pending.Busy){
-            mira.Move(input.Motion,input.Run,dt);
+            mira.Move(input.Motion,input.Run,dt,input.Jump);
+            if(mira.Launched)sound.Cue(13);
+            if(mira.Landed)sound.Cue(14);
             Room.SampleProbe(mira.transform.position);
             if(Room.Gap && S.Complete){
                 float z=mira.transform.position.z;
@@ -111,7 +116,9 @@ public sealed partial class Session:MonoBehaviour {
             var look=input.Look*options.sensitivity;if(options.invert)look.y=-look.y;
             mira.CameraStep(view,look,dt,input.Center);
             Search();
-            if(input.Hint)Hint();
+            if(!mira.Grounded){
+                if(input.Use||input.Shift)ui.Say("Land first to use a control or fold time.",1.4f);
+            }else if(input.Hint)Hint();
             else if(input.Shift){
                 if(near<0)ui.Say("Stand inside the cyan rings to fold time.");
                 else if(S.CoreStabilized)ui.Say("Both eras are stable. The coast is ahead.");
@@ -122,7 +129,7 @@ public sealed partial class Session:MonoBehaviour {
                 else if(Room.moving>0)ui.Say("The mechanism is still moving.",1.3f);
                 else if(pending.Reserve(new ObjectId(S.room,Focus.command),S)){lastUse=Time.time;clock=0;mira.Act(Focus.command.ToString(),Focus.handle);}
             }
-            if(mira.transform.position.z>9.48f && Mathf.Abs(mira.transform.position.x)<2.3f){
+            if(mira.Grounded && mira.transform.position.z>9.48f && Mathf.Abs(mira.transform.position.x)<2.3f){
                 if(S.CoreStabilized){
                     if(Save())StartCoroutine(Close());
                     else mira.Place(Entry);
@@ -142,6 +149,12 @@ public sealed partial class Session:MonoBehaviour {
         Drone(dt);Refresh();
     }
     void Search(){
+        if(!mira.Grounded){
+            near=-1;
+            if(Focus!=null)Focus.focus.gameObject.SetActive(false);
+            Focus=null;
+            return;
+        }
         var pos=mira.transform.position;
         near=Vector3.ProjectOnPlane(pos-Entry,Vector3.up).sqrMagnitude<1.68f?0:
             Room.Gap&&S.Complete && Vector3.ProjectOnPlane(pos-Landing,Vector3.up).sqrMagnitude<.29f?1:-1;

@@ -1,3 +1,9 @@
+# TIMEFOLD v1.1 · 15 December 2026
+
+Mira can jump and steer in the air. The desktop camera follows the mouse continuously during play. Holding R recenters the view and Esc returns the pointer. Touch and gamepad layouts have a jump action. The save schema and v1.0 release remain unchanged.
+
+See [what changed](Release/v1.1.md), [the verification record](QA/v110/Builds.md) and [the interactive README](../README.md). The field guide, preview, trailer, screenshots and full gameplay capture come from the new Windows QA run.
+
 # TIMEFOLD v1.0 · 15 December 2026
 
 The frozen release is private. See [the release notes](Release/v1.0.md) for launch instructions, deliverables and evidence. Earlier checkpoints and their measurements are historical.

@@ -7,6 +7,12 @@ Each target support root on layer 8 or 9 can be switched on for queries while it
 
 The save envelope in Checkpoints.cs writes schema 2 and content 1. An SHA-256 digest detects accidental changes. A staged write is flushed, decoded, then replaced with a backup. The reader refuses unknown future formats. Replay uses its own pre-final file. A 0.1 save uses schema 1 with a body-only digest. Upgrade happens on the next successful save. The new digest covers the version pair as well as the payload. Settings are separate in PlayerPrefs. There are no runtime service keys or online features.
 
+## Movement and camera
+
+`Controls` routes the Space key, gamepad east button and touch Jump action to `Explorer.Move`. A launch uses the same CharacterController sweep as walking, with a target rise of 0.83 units and gravity of 21 units per second squared. A 75 ms grace period lets Mira leave an edge just before takeoff. The 100 ms input buffer can carry a press into the next landing. Midair steering has lower acceleration. A ceiling hit cancels upward motion. The ground contact ends the jump and triggers a landing pose and sound. The rig adds knee and arm motion after the Animator evaluates. No jump state goes into a checkpoint.
+
+`Session` requires ground contact for puzzle commands, time shifts and room exits. During normal desktop play the pointer is locked and hidden. Pausing or leaving play releases it. Mouse displacement uses the look sensitivity directly. Stick input uses elapsed time. Horizontal yaw wraps every 360 degrees and pitch stays between −14 and 65 degrees. A sphere cast shortens the camera arm near geometry, then the camera eases back out when the path clears. The route player injects mouse deltas without capturing the desktop pointer.
+
 ## Extending content
 Add a stable enum value, Snapshot validation, state derivation and test cases before adding a room. Keep the existing serialized numeric values unchanged. Update progression and identifiers in Session, the scene list in StationBuilder and both era layouts in Rooms.cs. Add controls, inspect text, three ordered hints and a safe paired anchor. Run Bake, then EditMode and PlayMode and verify the native route. Scene regeneration overwrites generated content. Keep manual changes in the source builders or separate prefabs and commit first.
 

@@ -18,7 +18,7 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
     int retain=-1;
     public bool Reduced{get;set;}
     public void Shortcuts(bool pad){
-        if(shortcuts)shortcuts.text=pad?"[Y]   JOURNAL      [X]   HINT      [MENU]   PAUSE":"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE";
+        if(shortcuts)shortcuts.text=pad?"[B] JUMP   [Y] LOG   [X] HINT   [MENU] PAUSE":"[SPACE] JUMP    [J] LOG    [H] HINT    [ESC] PAUSE";
     }
     int row;bool big;
     public static readonly Color ink=new Color(.029f,.075f,.112f,.958f),ice=new Color(.43f,1,.91f),white=new Color(.95f,.951f,.88f),gold=new Color(1,.726f,.338f);
@@ -126,7 +126,7 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
         status=Type(Rect(page,"Status",0,12,700,33,.5f,0),"",17,gold,TextAlignmentOptions.Center,true);
         if(!touch){
             var hints=Rect(page,"Shortcuts",-27,-24,481,50,1,1);Tint(hints,ink);
-            shortcuts=Type(Rect(hints,"Keys",14,-2,452,46),"[J]   JOURNAL       [H]   HINT       [ESC]   PAUSE",18,white,TextAlignmentOptions.Center,true);
+            shortcuts=Type(Rect(hints,"Keys",14,-2,452,46),"[SPACE] JUMP    [J] LOG    [H] HINT    [ESC] PAUSE",18,white,TextAlignmentOptions.Center,true);
         }
         else{
             for(int i=0;i<3;i++){
@@ -134,6 +134,7 @@ public sealed class Overlay:MonoBehaviour,IOverlay {
             }
             float ax=left?0:1;int sign=left?1:-1;
             ButtonAt(Rect(page,"Fold",sign*32,166,168,79,ax,0),"Shift",()=>action(3),true);
+            ButtonAt(Rect(page,"Jump",sign*213,166,142,79,ax,0),"Jump",()=>action(5),true);
             ButtonAt(Rect(page,"Use",sign*32,48,192,104,ax,0),"Use",()=>action(4),true);
             var stick=Rect(page,"Move",-sign*54,59,158,158,1-ax,0);var pad=stick.gameObject.AddComponent<RawImage>();pad.texture=Resources.Load<Texture2D>("Orbit");pad.raycastTarget=false;pad.color=new Color(1,1,1,.58f);
             Type(Rect(stick,"Stick",0,-154,158,42),"MOVE",19,white,TextAlignmentOptions.Center,true);
